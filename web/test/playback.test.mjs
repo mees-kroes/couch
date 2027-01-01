@@ -14,6 +14,23 @@ const { setInterval: realInterval, setTimeout: realTimeout } = globalThis;
 globalThis.setInterval = (...args) => { const t = realInterval(...args); t.unref(); return t; };
 globalThis.setTimeout = (...args) => { const t = realTimeout(...args); t.unref(); return t; };
 
+// Every page here lives in one process, so an answer that comes late is kept in the storage of the page opened after it.
+// This counts what is still on its way about what the service can do, until the page that asked has kept it.
+const realFetch = globalThis.fetch;
+let healthOnItsWay = 0;
+globalThis.fetch = async (input, init) => {
+  if (!String(input).includes('/api/health')) return realFetch(input, init);
+  healthOnItsWay += 1;
+  try {
+    const answer = await realFetch(input, init);
+    const data = await answer.json();
+    answer.json = async () => data;
+    return answer;
+  } finally {
+    setImmediate(() => { healthOnItsWay -= 1; });
+  }
+};
+
 const waitMs = (ms = 25) => new Promise((r) => realTimeout(r, ms));
 async function waitUntil(fn, timeoutMs = 3000) {
   const start = Date.now();
@@ -360,6 +377,8 @@ test('slow search shows loading screen immediately, stays until playing, Back ca
 test('a TV that takes no more than 32 tracks says so, but only to a service that knows the word', async () => {
   const known = svc.state.can;
   for (const can of [known, [...known, 'tracks']]) {
+    // What a page before this one still asks, the service answers with what it could do before.
+    await waitUntil(() => healthOnItsWay === 0);
     svc.state.can = can;
     const before = await openApp('/?view=tv&profile=maple-nora#/home', { storedEntries: deviceEntries('maple') });
     await waitUntil(() => [...before.stored.keys()].some((key) => key.endsWith(':health')));

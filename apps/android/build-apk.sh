@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds Couch for Android inside a pinned Docker container limited to 3 GB memory and 3 CPUs.
+# Builds Couch for Android inside a pinned Docker container limited to 3 GB memory and at most 3 CPUs.
 #
 # Optional build settings (none are built into the source):
 #   COUCH_APP_ID           - Android applicationId (default: org.couch.shell)
@@ -25,10 +25,14 @@ if ! docker image inspect "${IMAGE_TAG}" >/dev/null 2>&1; then
     "${ANDROID_DIR}"
 fi
 
+# At most 3 CPUs. Docker refuses more than the machine has.
+CPUS="$(docker info --format '{{.NCPU}}')"
+[ "${CPUS}" -le 3 ] || CPUS=3
+
 DOCKER_ARGS=(
   --rm
   --memory=3g
-  --cpus=3
+  --cpus="${CPUS}"
   -u "$(id -u):$(id -g)"
   -e HOME=/tmp/home
   -e ANDROID_USER_HOME=/tmp/android-home
@@ -84,11 +88,11 @@ if [ -n "${COUCH_KEYSTORE:-}" ] || [ -n "${COUCH_KEYSTORE_PASSWORD:-}" ] || [ -n
   fi
   TASK="assembleRelease"
   APK="${ANDROID_DIR}/app/build/outputs/apk/release/app-release.apk"
-  echo "2/2 Compiling signed release APK (container limited to 3 GB RAM, 3 CPUs)..."
+  echo "2/2 Compiling signed release APK (container limited to 3 GB RAM, CPUs: ${CPUS})..."
 else
   TASK="assembleDebug"
   APK="${ANDROID_DIR}/app/build/outputs/apk/debug/app-debug.apk"
-  echo "2/2 Compiling debug APK (container limited to 3 GB RAM, 3 CPUs)..."
+  echo "2/2 Compiling debug APK (container limited to 3 GB RAM, CPUs: ${CPUS})..."
 fi
 
 docker run "${DOCKER_ARGS[@]}" "${IMAGE_TAG}" \

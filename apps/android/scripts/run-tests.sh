@@ -14,11 +14,15 @@ if [ ! -d "${ANDROID_DIR}/app/build/tmp/kotlin-classes/debug" ]; then
   exit 1
 fi
 
+# At most 3 CPUs. Docker refuses more than the machine has.
+CPUS="$(docker info --format '{{.NCPU}}')"
+[ "${CPUS}" -le 3 ] || CPUS=3
+
 DOCKER_ARGS=(
   --rm
   --network=none
   --memory=3g
-  --cpus=3
+  --cpus="${CPUS}"
   -u "$(id -u):$(id -g)"
   -v "${ANDROID_DIR}:/work:ro"
 )
