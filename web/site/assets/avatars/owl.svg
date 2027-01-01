@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <circle class="bg" fill="#2f4a6d" cx="200" cy="200" r="200"/>
+  <g class="head" data-pivot="200,300">
+    <g class="ear-left" data-pivot="111.8,143.2">
+      <path fill="#c9a77c" d="M77.5 86A5.9 5.9 0 0 1 86 80.8L160.8 117.7L160.8 192.2L77.5 182.4Z"/>
+    </g>
+    <g class="ear-right" data-pivot="288.2,143.2">
+      <path fill="#c9a77c" d="M322.5 182.4L239.2 192.2L239.2 117.7L314 80.8A5.9 5.9 0 0 1 322.5 86Z"/>
+    </g>
+    <g class="face" data-pivot="200,300">
+      <path fill="#c9a77c" d="M77.5 182.4L151 117.7L249 117.7L322.5 182.4L322.5 202A122.5 122.5 0 0 1 77.5 202Z"/>
+      <circle fill="#fff7e8" cx="149" cy="201" r="58.8"/>
+      <circle fill="#fff7e8" cx="251" cy="201" r="58.8"/>
+      <path fill="#e2953a" d="M176.3 232.7A4.9 4.9 0 0 1 180.6 225.5L219.4 225.5A4.9 4.9 0 0 1 223.7 232.7L204.3 270.1A4.9 4.9 0 0 1 195.7 270.1Z"/>
+    </g>
+    <g class="eye-left" data-pivot="152,203">
+      <circle fill="#20293a" cx="152" cy="203" r="24.5"/>
+    </g>
+    <g class="eye-right" data-pivot="248,203">
+      <circle fill="#20293a" cx="248" cy="203" r="24.5"/>
+    </g>
+  </g>
+</svg>

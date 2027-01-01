@@ -1,0 +1,777 @@
+[
+ {
+  "name": "Marvel",
+  "also": [
+   "marvel studios",
+   "mcu",
+   "marvel cinematic universe",
+   "marvel comics"
+  ],
+  "films": [
+   420,
+   19551,
+   7505,
+   38679,
+   13252,
+   108634
+  ],
+  "series": [
+   420,
+   38679,
+   7505,
+   13252,
+   2301
+  ],
+  "channels": []
+ },
+ {
+  "name": "Disney",
+  "also": [
+   "walt disney",
+   "disney plus",
+   "disney channel"
+  ],
+  "films": [
+   2,
+   6125,
+   670
+  ],
+  "series": [
+   2,
+   6125,
+   670
+  ],
+  "channels": [
+   2739,
+   54,
+   44
+  ]
+ },
+ {
+  "name": "Pixar",
+  "also": [],
+  "films": [
+   3
+  ],
+  "series": [
+   3
+  ],
+  "channels": []
+ },
+ {
+  "name": "DC",
+  "also": [
+   "dc comics",
+   "dc universe",
+   "dc studios"
+  ],
+  "films": [
+   429,
+   184898,
+   128064,
+   9993
+  ],
+  "series": [
+   429,
+   184898,
+   9993
+  ],
+  "channels": []
+ },
+ {
+  "name": "DreamWorks",
+  "also": [
+   "dreamworks animation",
+   "dream works"
+  ],
+  "films": [
+   521,
+   7
+  ],
+  "series": [
+   42141,
+   521
+  ],
+  "channels": []
+ },
+ {
+  "name": "Illumination",
+  "also": [
+   "illumination entertainment"
+  ],
+  "films": [
+   6704
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Studio Ghibli",
+  "also": [
+   "ghibli"
+  ],
+  "films": [
+   10342
+  ],
+  "series": [
+   10342
+  ],
+  "channels": []
+ },
+ {
+  "name": "Lucasfilm",
+  "also": [
+   "lucas film"
+  ],
+  "films": [
+   1,
+   108270
+  ],
+  "series": [
+   1,
+   108270
+  ],
+  "channels": []
+ },
+ {
+  "name": "Warner Bros.",
+  "also": [
+   "warner",
+   "warner brothers"
+  ],
+  "films": [
+   174
+  ],
+  "series": [
+   1957
+  ],
+  "channels": []
+ },
+ {
+  "name": "Universal",
+  "also": [
+   "universal pictures"
+  ],
+  "films": [
+   33
+  ],
+  "series": [
+   26559
+  ],
+  "channels": []
+ },
+ {
+  "name": "Paramount",
+  "also": [
+   "paramount pictures",
+   "paramount plus"
+  ],
+  "films": [
+   4
+  ],
+  "series": [],
+  "channels": [
+   4330
+  ]
+ },
+ {
+  "name": "20th Century Fox",
+  "also": [
+   "20th century studios",
+   "twentieth century fox",
+   "fox"
+  ],
+  "films": [
+   25,
+   127928
+  ],
+  "series": [
+   1556
+  ],
+  "channels": [
+   19
+  ]
+ },
+ {
+  "name": "Sony Pictures",
+  "also": [
+   "sony",
+   "columbia",
+   "columbia pictures",
+   "sony pictures animation"
+  ],
+  "films": [
+   5,
+   34,
+   2251
+  ],
+  "series": [
+   11073
+  ],
+  "channels": []
+ },
+ {
+  "name": "Lionsgate",
+  "also": [
+   "lions gate"
+  ],
+  "films": [
+   1632,
+   35
+  ],
+  "series": [
+   28523
+  ],
+  "channels": []
+ },
+ {
+  "name": "MGM",
+  "also": [
+   "metro goldwyn mayer"
+  ],
+  "films": [
+   21,
+   8411
+  ],
+  "series": [
+   2230
+  ],
+  "channels": []
+ },
+ {
+  "name": "New Line Cinema",
+  "also": [
+   "new line"
+  ],
+  "films": [
+   12
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Legendary",
+  "also": [
+   "legendary pictures"
+  ],
+  "films": [
+   923
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "A24",
+  "also": [],
+  "films": [
+   41077
+  ],
+  "series": [
+   41077
+  ],
+  "channels": []
+ },
+ {
+  "name": "Blumhouse",
+  "also": [],
+  "films": [
+   3172
+  ],
+  "series": [
+   68884
+  ],
+  "channels": []
+ },
+ {
+  "name": "Focus Features",
+  "also": [],
+  "films": [
+   10146
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Searchlight",
+  "also": [
+   "fox searchlight",
+   "searchlight pictures"
+  ],
+  "films": [
+   43,
+   127929
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Miramax",
+  "also": [],
+  "films": [
+   14
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Working Title",
+  "also": [],
+  "films": [
+   10163
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Aardman",
+  "also": [
+   "aardman animations"
+  ],
+  "films": [
+   297
+  ],
+  "series": [
+   297
+  ],
+  "channels": []
+ },
+ {
+  "name": "Laika",
+  "also": [],
+  "films": [
+   11537
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Cartoon Saloon",
+  "also": [],
+  "films": [
+   23948
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Blue Sky",
+  "also": [
+   "blue sky studios"
+  ],
+  "films": [
+   9383
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Hanna-Barbera",
+  "also": [
+   "hanna barbera"
+  ],
+  "films": [
+   1353
+  ],
+  "series": [
+   1353
+  ],
+  "channels": []
+ },
+ {
+  "name": "Toho",
+  "also": [],
+  "films": [
+   882
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Hammer",
+  "also": [
+   "hammer films",
+   "hammer horror"
+  ],
+  "films": [
+   1314,
+   115069
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Monty Python",
+  "also": [],
+  "films": [
+   416,
+   12017
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Amblin",
+  "also": [
+   "amblin entertainment"
+  ],
+  "films": [
+   56
+  ],
+  "series": [],
+  "channels": []
+ },
+ {
+  "name": "Bad Robot",
+  "also": [],
+  "films": [
+   11461
+  ],
+  "series": [
+   11461
+  ],
+  "channels": []
+ },
+ {
+  "name": "Netflix",
+  "also": [],
+  "films": [
+   178464,
+   145174,
+   171251,
+   185004,
+   198834
+  ],
+  "series": [],
+  "channels": [
+   213
+  ]
+ },
+ {
+  "name": "HBO",
+  "also": [
+   "hbo max"
+  ],
+  "films": [
+   7429,
+   14914
+  ],
+  "series": [],
+  "channels": [
+   49,
+   3186
+  ]
+ },
+ {
+  "name": "Prime Video",
+  "also": [
+   "amazon",
+   "amazon prime",
+   "amazon prime video"
+  ],
+  "films": [
+   20580,
+   210099
+  ],
+  "series": [],
+  "channels": [
+   1024
+  ]
+ },
+ {
+  "name": "Apple TV",
+  "also": [
+   "apple",
+   "apple tv plus"
+  ],
+  "films": [
+   194232
+  ],
+  "series": [],
+  "channels": [
+   2552
+  ]
+ },
+ {
+  "name": "BBC",
+  "also": [
+   "bbc one",
+   "bbc two",
+   "bbc three"
+  ],
+  "films": [
+   3324,
+   288
+  ],
+  "series": [],
+  "channels": [
+   4,
+   332,
+   3,
+   100
+  ]
+ },
+ {
+  "name": "ITV",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   9
+  ]
+ },
+ {
+  "name": "Channel 4",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   26
+  ]
+ },
+ {
+  "name": "Hulu",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   453
+  ]
+ },
+ {
+  "name": "Peacock",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   3353
+  ]
+ },
+ {
+  "name": "FX",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   88
+  ]
+ },
+ {
+  "name": "AMC",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   174
+  ]
+ },
+ {
+  "name": "Showtime",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   67
+  ]
+ },
+ {
+  "name": "Starz",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   318
+  ]
+ },
+ {
+  "name": "The CW",
+  "also": [
+   "cw"
+  ],
+  "films": [],
+  "series": [],
+  "channels": [
+   71
+  ]
+ },
+ {
+  "name": "Syfy",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   77
+  ]
+ },
+ {
+  "name": "Adult Swim",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   80
+  ]
+ },
+ {
+  "name": "Cartoon Network",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   56
+  ]
+ },
+ {
+  "name": "Nickelodeon",
+  "also": [
+   "nick"
+  ],
+  "films": [
+   2348
+  ],
+  "series": [],
+  "channels": [
+   13
+  ]
+ },
+ {
+  "name": "National Geographic",
+  "also": [
+   "nat geo",
+   "natgeo"
+  ],
+  "films": [
+   7521
+  ],
+  "series": [],
+  "channels": [
+   43
+  ]
+ },
+ {
+  "name": "Discovery",
+  "also": [
+   "discovery channel"
+  ],
+  "films": [],
+  "series": [],
+  "channels": [
+   64
+  ]
+ },
+ {
+  "name": "History Channel",
+  "also": [
+   "history"
+  ],
+  "films": [],
+  "series": [],
+  "channels": [
+   65
+  ]
+ },
+ {
+  "name": "Crunchyroll",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   1112
+  ]
+ },
+ {
+  "name": "Viaplay",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   2869
+  ]
+ },
+ {
+  "name": "NPO",
+  "also": [
+   "npo 1",
+   "npo 2",
+   "npo 3",
+   "npo start",
+   "publieke omroep",
+   "nederland 1",
+   "nederland 2",
+   "nederland 3"
+  ],
+  "films": [],
+  "series": [],
+  "channels": [
+   1433,
+   2412,
+   1194,
+   6151,
+   7789,
+   2161,
+   609
+  ]
+ },
+ {
+  "name": "Videoland",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   1334,
+   6067
+  ]
+ },
+ {
+  "name": "RTL",
+  "also": [
+   "rtl 4",
+   "rtl 5",
+   "rtl nederland"
+  ],
+  "films": [],
+  "series": [],
+  "channels": [
+   274,
+   418
+  ]
+ },
+ {
+  "name": "SBS6",
+  "also": [
+   "sbs",
+   "sbs 6",
+   "net 5",
+   "net5"
+  ],
+  "films": [],
+  "series": [],
+  "channels": [
+   1034,
+   1085
+  ]
+ },
+ {
+  "name": "VRT",
+  "also": [
+   "vrt 1",
+   "vrt max",
+   "een",
+   "canvas"
+  ],
+  "films": [],
+  "series": [],
+  "channels": [
+   1028,
+   1977
+  ]
+ },
+ {
+  "name": "VTM",
+  "also": [],
+  "films": [],
+  "series": [],
+  "channels": [
+   556
+  ]
+ }
+]

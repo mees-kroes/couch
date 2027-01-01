@@ -1,0 +1,183 @@
+/* Watching a channel: its number over a still picture, the bar at the bottom, and the list of channels at the left.
+   Chromium 56 safe everywhere TV rules apply (no grid, inset, flex gap, :is(), :focus-within, aspect-ratio). */
+
+/* The number, big in the middle: of the channel that is being put on, or the one somebody types.
+   A name hangs under it without moving it, so a typed number and the one of the player stand on the same spot. */
+.live-number { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; pointer-events: none; }
+.live-number[hidden] { display: none; }
+/* A soft dark spot, so that white stays readable on a snowy mountain too. */
+.live-number::before { content: ""; position: absolute; left: 50%; top: 50%; z-index: -1; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0.47) 20%, rgba(0, 0, 0, 0.36) 40%, rgba(0, 0, 0, 0.21) 60%, rgba(0, 0, 0, 0.08) 80%, transparent); }
+.tv .live-number::before { width: 1800px; height: 1040px; }
+.desk .live-number::before { width: 1240px; height: 720px; }
+.phone .live-number::before { width: 720px; height: 420px; }
+.live-number-big { font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.live-number-name { position: absolute; left: 6%; right: 6%; top: 50%; font-weight: 600; line-height: 1.25; }
+.live-number.is-none .live-number-name { color: var(--soft); }
+.live-number-big[hidden] + .live-number-name { position: static; margin: 0 6%; }
+.tv .live-number-big { font-size: 240px; }
+.tv .live-number-name { margin-top: 140px; font-size: 48px; }
+.desk .live-number-big { font-size: 168px; }
+.desk .live-number-name { margin-top: 96px; font-size: 28px; }
+.phone .live-number-big { font-size: 104px; }
+.phone .live-number-name { margin-top: 60px; font-size: 20px; }
+
+/* The cover while a channel is being put on: full-screen still with a 45% black shade. Radio keeps black + centered logo. */
+.live-cover { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 1; background: #000; overflow: hidden; pointer-events: none; }
+.live-cover[hidden] { display: none; }
+.player .live-cover .live-pic { position: absolute; left: 0; right: 0; top: 0; bottom: 0; width: 100%; height: 100%; background: #000; }
+.player .live-cover .live-pic.is-no-pic { background: #000; }
+.live-cover .live-still { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.live-cover-shade { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: rgba(0, 0, 0, 0.45); }
+.live-cover:not(.is-radio) .live-center { display: none; }
+.live-cover.is-radio .live-cover-shade { display: none; }
+.live-cover.is-radio .live-center { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; }
+.tv .live-cover.is-radio .live-center { padding: 48px; --ch-h: 160px; --ch-max-w: 480px; --ch-r: 35px; --ch-r-wide: 24px; --ch-pad: 16px 24px; }
+.tv .live-cover.is-radio .live-center .ch-logo { font-size: 64px; }
+.tv .live-cover.is-radio .live-center .ch-logo-text { font-size: 48px; }
+.desk .live-cover.is-radio .live-center { padding: 32px; --ch-h: 112px; --ch-max-w: 320px; --ch-r: 24px; --ch-r-wide: 16px; --ch-pad: 12px 18px; }
+.desk .live-cover.is-radio .live-center .ch-logo { font-size: 44px; }
+.desk .live-cover.is-radio .live-center .ch-logo-text { font-size: 32px; }
+.phone .live-cover.is-radio .live-center { padding: 24px; --ch-h: 72px; --ch-max-w: 220px; --ch-r: 16px; --ch-r-wide: 12px; --ch-pad: 8px 12px; }
+.phone .live-cover.is-radio .live-center .ch-logo { font-size: 32px; }
+.phone .live-cover.is-radio .live-center .ch-logo-text { font-size: 24px; }
+
+/* Failing channel message: centered on pure black. */
+.player.is-live .live-error-box { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); z-index: 2; padding: 0 36px; }
+.player.is-live .live-error-box[hidden] { display: none; }
+
+/* Full-width bottom bar: black fading upwards, no box, no corners, three parts on one baseline at the bottom. */
+.live-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: flex-end; background: linear-gradient(0deg, rgba(0, 0, 0, 0.96), rgba(0, 0, 0, 0.88) 58%, rgba(0, 0, 0, 0.56) 80%, transparent); transition: opacity var(--t-leave) var(--ease); }
+.is-bar-hidden .live-bar, .is-bar-hidden .player-note { opacity: 0; pointer-events: none; }
+.live-bar [hidden] { display: none; }
+.live-bar-left { flex: 0 0 22%; width: 22%; min-width: 0; }
+.live-bar-mid { flex: 1 1 50%; min-width: 0; }
+.live-bar-right { flex: 0 0 28%; width: 28%; min-width: 0; }
+.live-bar-logo .ch-logo-text { text-align: left; padding: 0; }
+.live-bar-ch { display: flex; align-items: baseline; min-width: 0; }
+.live-bar-num { color: var(--quiet); font-variant-numeric: tabular-nums; flex: none; }
+.live-bar-name { font-weight: 600; color: #fff; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-bar-kind { display: block; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-bar-now { font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-bar-now.lines-2 { white-space: normal; }
+.live-bar-episode { color: rgba(255, 255, 255, 0.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.live-bar-time { display: flex; align-items: center; }
+.live-bar-time .bar { flex: 1; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.32); }
+.live-bar-clock { color: var(--quiet); font-variant-numeric: tabular-nums; flex: none; white-space: nowrap; }
+.live-bar-then-label { display: block; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-bar-then-show { color: #fff; word-wrap: break-word; }
+.live-bar-then-time { color: var(--soft); font-variant-numeric: tabular-nums; }
+.live-bar-actions { display: flex; align-items: center; flex: none; margin-left: auto; }
+
+/* TV bar: 96 px sides, 54 px below, ~320 px high; programme 44, episode 30, channel 32, rest 28. */
+.tv .live-bar { min-height: 320px; padding: 96px 96px 54px; --ch-h: 64px; --ch-max-w: 200px; --ch-r: 14px; --ch-r-wide: 10px; --ch-pad: 6px 10px; }
+.tv .live-bar-logo { margin-bottom: 14px; }
+.tv .live-bar .ch-logo { font-size: 36px; }
+.tv .live-bar .ch-logo-text { font-size: 32px; }
+.tv .live-bar-num { font-size: 28px; line-height: 1.25; margin-right: 14px; }
+.tv .live-bar-name { font-size: 32px; line-height: 1.25; }
+.tv .live-bar-kind { font-size: 28px; line-height: 1.25; }
+.tv .live-bar-mid { padding-left: 40px; }
+.tv .live-bar-now { font-size: 44px; line-height: 1.2; }
+.tv .live-bar-episode { font-size: 30px; line-height: 1.25; margin-top: 6px; }
+.tv .live-bar-time { margin-top: 14px; }
+.tv .live-bar-time .bar { margin: 0 18px; }
+.tv .live-bar-clock { font-size: 28px; line-height: 1.2; }
+.tv .live-bar-right { padding-left: 40px; }
+.tv .live-bar-then-label { font-size: 28px; line-height: 1.25; margin-bottom: 4px; }
+.tv .live-bar-then-show { font-size: 28px; line-height: 1.28; }
+
+/* Desktop bar: programme 26, rest 15-18, 36 px sides, next/prev rounds + Channels button. */
+.desk .live-bar { min-height: 184px; padding: 64px 36px 24px; --ch-h: 44px; --ch-max-w: 144px; --ch-r: 10px; --ch-r-wide: 7px; --ch-pad: 4px 8px; }
+.desk .live-bar-left { flex: 0 0 22%; width: 22%; }
+.desk .live-bar-mid { flex: 1 1 0; padding-left: 24px; }
+.desk .live-bar-right { flex: 0 0 24%; width: 24%; padding-left: 24px; }
+.desk .live-bar-logo { margin-bottom: 8px; }
+.desk .live-bar .ch-logo { font-size: 22px; }
+.desk .live-bar .ch-logo-text { font-size: 18px; }
+.desk .live-bar-num { font-size: 16px; line-height: 1.25; margin-right: 8px; }
+.desk .live-bar-name { font-size: 18px; line-height: 1.25; }
+.desk .live-bar-kind { font-size: 16px; line-height: 1.25; }
+.desk .live-bar-now { font-size: 26px; line-height: 1.2; }
+.desk .live-bar-episode { font-size: 17px; line-height: 1.25; margin-top: 4px; }
+.desk .live-bar-time { margin-top: 10px; }
+.desk .live-bar-time .bar { margin: 0 12px; }
+.desk .live-bar-clock { font-size: 15px; line-height: 1.2; }
+.desk .live-bar-then-label { font-size: 15px; line-height: 1.25; margin-bottom: 2px; }
+.desk .live-bar-then-show { font-size: 16px; line-height: 1.3; }
+.desk .live-bar-actions { padding-left: 24px; }
+.desk .live-bar-actions .round { width: 38px; height: 38px; margin-right: 8px; }
+.desk .live-bar-actions .round .icon { width: 20px; height: 20px; }
+.desk .live-bar-actions .round:hover { background: var(--lift-more); }
+.desk .live-bar-list-btn { height: 38px; padding: 0 16px; border-radius: 6px; font-size: 15px; color: #fff; background: var(--lift); }
+.desk .live-bar-list-btn:hover { background: var(--lift-more); }
+
+/* Phone bar (landscape while watching): programme 18, rest 13-14, two rounds, Next only > 700 px. */
+.phone .live-bar { min-height: 132px; padding: 48px calc(18px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(18px + env(safe-area-inset-left)); --ch-h: 32px; --ch-max-w: 108px; --ch-r: 7px; --ch-r-wide: 5px; --ch-pad: 3px 6px; }
+.phone .live-bar-left { flex: 0 0 26%; width: 26%; }
+.phone .live-bar-mid { flex: 1 1 0; padding-left: 14px; }
+.phone .live-bar-right { display: none; flex: 0 0 24%; width: 24%; padding-left: 14px; }
+.phone .live-bar-logo { margin-bottom: 6px; }
+.phone .live-bar .ch-logo { font-size: 16px; }
+.phone .live-bar .ch-logo-text { font-size: 14px; }
+.phone .live-bar-num { font-size: 13px; line-height: 1.2; margin-right: 6px; }
+.phone .live-bar-name { font-size: 14px; line-height: 1.2; }
+.phone .live-bar-kind { font-size: 13px; line-height: 1.2; }
+.phone .live-bar-now { font-size: 18px; line-height: 1.2; }
+.phone .live-bar-episode { font-size: 14px; line-height: 1.25; margin-top: 2px; }
+.phone .live-bar-time { margin-top: 6px; }
+.phone .live-bar-time .bar { margin: 0 8px; }
+.phone .live-bar-clock { font-size: 13px; line-height: 1.2; }
+.phone .live-bar-then-label { font-size: 13px; line-height: 1.2; margin-bottom: 2px; }
+.phone .live-bar-then-show { font-size: 13px; line-height: 1.25; }
+.phone .live-bar-actions { padding-left: 12px; }
+.phone .live-bar-actions .round { width: 40px; height: 40px; background: var(--lift); }
+.phone .live-bar-actions .round + .round { margin-left: 6px; }
+.phone .live-bar-actions .round .icon { width: 22px; height: 22px; }
+@container (min-width: 701px) {
+  .phone .live-bar-left { flex: 0 0 22%; width: 22%; }
+  .phone .live-bar-right { display: block; }
+  .phone .live-bar-right[hidden] { display: none; }
+}
+
+/* Channel list panel over the left side of the picture (TV 640 px, desktop 380 px). */
+.live-list { position: absolute; left: 0; top: 0; bottom: 0; z-index: 3; display: flex; flex-direction: column; background: #000; overflow: hidden; }
+.live-list-head { flex: none; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-list-body { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.live-list-row { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; width: 100%; border: 0; background: none; color: #fff; text-align: left; will-change: transform; }
+.live-list-row.is-focus { z-index: 1; background: #fff; color: #000; }
+.live-list-row.is-focus::before { content: none; }
+.live-list-row.is-focus .live-list-num, .live-list-row.is-focus .live-list-now { color: rgba(0, 0, 0, 0.72); }
+.live-list-row.is-focus .live-list-name { color: #000; }
+.live-list-num { flex: none; text-align: right; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.live-list .live-pic { flex: none; border-radius: 8px; overflow: hidden; background: #161616; }
+.live-list .live-pic.is-no-pic { background: #1c1c1c; }
+.live-list .live-still { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.live-list-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.live-list-name { display: block; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-list-now { display: block; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-list-row.is-empty { pointer-events: none; }
+.live-list-row [hidden] { display: none; }
+.live-list-blank { display: block; width: 62%; height: 0.75em; border-radius: 4px; background: #1c1c1c; }
+
+.tv .live-list { width: 640px; }
+.tv .live-list-head { height: 80px; line-height: 80px; padding: 0 32px; font-size: 28px; }
+.tv .live-list-row { height: 104px; padding: 0 28px 0 20px; }
+.tv .live-list-num { width: 76px; margin-right: 18px; font-size: 28px; line-height: 1.2; }
+.tv .live-list .live-pic { width: 144px; height: 81px; margin-right: 20px; }
+.tv .live-list .live-center { padding: 8px; --ch-h: 48px; --ch-max-w: 78%; --ch-r: 10px; --ch-r-wide: 8px; --ch-pad: 4px 6px; }
+.tv .live-list .live-center .ch-logo { font-size: 28px; }
+.tv .live-list .live-center .ch-logo-text { font-size: 28px; }
+.tv .live-list-name { font-size: 30px; line-height: 1.25; }
+.tv .live-list-now { font-size: 28px; line-height: 1.25; margin-top: 4px; }
+
+.desk .live-list { width: 380px; }
+.desk .live-list-head { height: 56px; line-height: 56px; padding: 0 20px; font-size: 16px; }
+.desk .live-list-row { height: 72px; padding: 0 18px 0 12px; cursor: pointer; }
+.desk .live-list-row:not(.is-focus):not(.is-empty):hover { background: var(--lift); }
+.desk .live-list-num { width: 44px; margin-right: 12px; font-size: 15px; line-height: 1.2; }
+.desk .live-list .live-pic { width: 96px; height: 54px; margin-right: 14px; }
+.desk .live-list .live-center { padding: 6px; --ch-h: 32px; --ch-max-w: 78%; --ch-r: 7px; --ch-r-wide: 5px; --ch-pad: 2px 4px; }
+.desk .live-list .live-center .ch-logo { font-size: 15px; }
+.desk .live-list .live-center .ch-logo-text { font-size: 12px; }
+.desk .live-list-name { font-size: 16px; line-height: 1.25; }
+.desk .live-list-now { font-size: 14px; line-height: 1.25; margin-top: 2px; }

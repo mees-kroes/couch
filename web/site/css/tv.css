@@ -1,0 +1,215 @@
+/* TV, drawn at 1920 by 1080 and scaled as one piece. No text here is smaller than 28px. */
+.tv { position: absolute; inset: 0; overflow: hidden; background: #000; font-size: 28px; line-height: 1.35; --round: 10px; --white-edge: 4px; }
+.tv button { cursor: default; }
+
+.tv .card.is-focus { position: relative; z-index: 2; }
+
+.tv .btn { height: 60px; padding: 0 30px 0 26px; border-radius: 10px; }
+.tv .btn-text { padding: 0 24px; }
+.tv .btn .icon { width: 32px; height: 32px; }
+
+/* Takeover. Every line has its own fixed place, so nothing jumps from one title to the next. */
+.tv .stage { position: absolute; inset: 0; }
+.tv .picture { width: 1536px; --fade-from: 400px; --fade-mid: 560px; --fade-to: 660px; }
+.tv .stage-text { position: absolute; left: 144px; top: 100px; width: 980px; }
+.tv .logo-box { height: 150px; }
+.tv .stage-text .logo-text, .tv .loading .logo-text { font-size: 58px; line-height: 1.05; font-weight: 700; }
+.tv .face .logo-text { font-size: 34px; }
+.tv .face .logo-text.is-long { font-size: 30px; }
+.tv .face .logo-text.is-longer { font-size: 28px; }
+.tv .length { font-size: 30px; line-height: 38px; margin-top: 20px; }
+.tv .stage-line { height: 76px; margin-top: 14px; }
+.tv .has-no-line .logo-box { height: 240px; }
+.tv .stage-actions { display: flex; gap: 20px; margin-top: 24px; height: 60px; width: 1240px; }
+/* Buttons reach over the bright part of the picture, so they bring their own dark. */
+.tv .stage-actions .btn:not(.is-focus) { background: rgb(52 52 52 / 0.92); }
+.tv .stage-more { margin-top: 22px; }
+.tv .synopsis { font-size: 28px; line-height: 38px; width: 830px; }
+.tv .quiet { line-height: 38px; margin-top: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv .stage-info .kinds { font-size: 28px; line-height: 36px; height: 36px; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv .episode-name { font-size: 28px; line-height: 38px; font-weight: 600; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv .stage-dots { gap: 12px; margin-top: 22px; }
+.tv .stage-dots i { width: 10px; height: 10px; }
+.tv .stage-dots .is-on { width: 34px; border-radius: 5px; }
+
+/* Rows. They slide under a fixed line, so the takeover is always in sight. */
+.tv .rows-window { position: absolute; left: 0; right: 0; top: 624px; bottom: 0; overflow: hidden; }
+/* The rows end where the menu begins, so its icons never lie on a card. */
+.tv .rows-window::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 124px; z-index: 3; background: linear-gradient(90deg, #000 96px, transparent); pointer-events: none; }
+.tv .rows { position: relative; padding: 16px 0 0 144px; transition: transform var(--t-move) var(--ease); will-change: transform; }
+.tv .row { padding-bottom: 38px; }
+.tv .row h2 { white-space: nowrap; font-size: 28px; font-weight: 600; height: 36px; line-height: 36px; margin-bottom: 18px; }
+.tv .track { position: relative; display: flex; gap: 30px; width: max-content; transition: transform var(--t-move) var(--ease); }
+.tv .track .card { width: 384px; flex: none; }
+.tv .caption { display: block; margin-top: 18px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv .card.is-focus .caption { color: #fff; }
+.tv .pills { gap: 4px; margin: 0 0 22px -8px; }
+.tv .row-end { padding-bottom: 440px; }
+.tv .row-low .btn { margin-left: -8px; }
+.tv .people-line { display: flex; gap: 20px; max-width: 1680px; }
+.tv .person { min-width: 0; height: 128px; padding: 0 44px 0 14px; gap: 26px; border-radius: 64px; font-size: 32px; color: var(--soft); }
+.tv .person .avatar { width: 100px; height: 100px; }
+.tv .empty { position: absolute; left: 144px; top: 300px; width: 900px; font-size: 30px; color: var(--quiet); }
+.tv .empty .btn { margin-top: 40px; }
+.tv .empty h1 { font-size: 52px; font-weight: 600; color: #fff; margin-bottom: 16px; }
+
+/* Menu. Closed: icons in the left margin. Open: words beside them, over the page. */
+.tv .rail { position: absolute; left: 0; top: 0; bottom: 0; width: 144px; padding: 52px 0 52px 26px; display: flex; flex-direction: column; z-index: 5; }
+.tv .rail-top, .tv .rail-foot { flex: 1 1 0; }
+.tv .rail-foot { display: flex; flex-direction: column; justify-content: flex-end; }
+.tv .rail-middle { display: flex; flex-direction: column; gap: 10px; }
+.tv .rail-back { position: absolute; left: 0; top: 0; bottom: 0; width: 760px; background: linear-gradient(90deg, #000 45%, rgb(0 0 0 / 0.8) 62%, transparent); opacity: 0; transition: opacity var(--t-fade) var(--ease); pointer-events: none; }
+.tv .rail-item { position: relative; display: flex; align-items: center; height: 76px; padding: 0 28px; gap: 28px; border-radius: 12px; font-size: 32px; font-weight: 600; color: rgb(255 255 255 / 0.62); width: max-content; }
+.tv .rail-me { padding: 0 18px; gap: 18px; }
+.tv .rail-item .icon { width: 36px; height: 36px; }
+.tv .rail-item .avatar { width: 56px; height: 56px; }
+.tv .rail-word { min-width: 190px; }
+.tv .rail.is-open .rail-back { opacity: 1; }
+.tv .rail.is-open .rail-item { color: var(--soft); }
+.tv .rail.is-open .rail-item.is-focus { color: #000; }
+
+.tv .opening-people { position: absolute; left: 130px; bottom: 90px; }
+.tv .opening h1 { font-size: 44px; font-weight: 600; margin: 0 0 32px 14px; }
+.tv .is-photo h1 { margin: auto 0 40px; }
+.tv .is-photo .people-line { gap: 12px; margin-bottom: 12px; }
+.tv .is-photo .person { width: 248px; height: auto; padding: 24px 12px 22px; gap: 0; border-radius: 28px; font-size: 30px; line-height: 38px; }
+.tv .is-photo .person .avatar { width: 176px; height: 176px; margin-bottom: 18px; }
+.tv .is-photo[data-lines="3"] .person { width: 224px; padding: 18px 10px 16px; }
+.tv .is-photo[data-lines="3"] .avatar { width: 132px; height: 132px; margin-bottom: 12px; }
+.tv .is-photo[data-lines="4"] h1, .tv .is-photo[data-lines="5"] h1 { margin-bottom: 24px; }
+.tv .is-photo[data-lines="4"] .person, .tv .is-photo[data-lines="5"] .person { width: 224px; padding: 12px 10px 10px; }
+.tv .is-photo[data-lines="4"] .avatar, .tv .is-photo[data-lines="5"] .avatar { width: 96px; height: 96px; margin-bottom: 8px; }
+
+/* Live TV logos and player bar. */
+.tv .ch-logo { font-size: 46px; }
+.tv .ch-logo-text { font-size: 34px; }
+.tv .ch-logo.is-large { font-size: 86px; }
+.tv .live-error { font-size: 38px; }
+
+/* The page of whoever is watching, with their settings. */
+.tv .me { position: absolute; left: 144px; top: 64px; width: 1180px; }
+.tv .me-top { margin-bottom: 36px; }
+.tv .me-face { margin-right: 40px; }
+.tv .me-top .avatar { width: 164px; height: 164px; }
+.tv .me h1 { font-size: 52px; line-height: 1.2; margin-bottom: 18px; }
+.tv .setting { width: 100%; min-height: 84px; padding: 8px 30px; margin-bottom: 8px; border-radius: 12px; font-size: 32px; line-height: 1.2; }
+.tv .settings-line .setting { margin-left: -30px; }
+.tv .me-low { display: flex; margin: 26px 0 0 -24px; }
+
+/* Profile picture editor on TV: fits calmly in 1920x1080. */
+.tv .face-pick { position: absolute; left: 260px; right: 260px; top: 64px; bottom: 56px; justify-content: center; }
+.tv .face-big { margin-bottom: 44px; }
+.tv .face-big .avatar { width: 224px; height: 224px; }
+.tv .face-grid { grid-template-columns: repeat(8, 128px); justify-content: center; gap: 28px; }
+.tv .face-tile { width: 128px; height: 128px; }
+.tv .face-colours { gap: 28px; margin-top: 44px; }
+.tv .face-swatch { width: 72px; height: 72px; }
+.tv .face-swatch .icon { width: 34px; height: 34px; }
+
+/* A field shows by itself where the remote stands: the browser draws no line of its own around it. */
+.tv .tv-field:focus { outline: none; }
+
+/* A device that is not connected yet. Upper half only, because the OS keyboard comes from below. */
+.tv .connect { position: absolute; left: 0; right: 0; top: 144px; text-align: center; }
+.tv .connect h1 { font-size: 52px; }
+.tv .connect-boxes { position: relative; display: inline-flex; justify-content: center; margin-top: 48px; }
+.tv .connect .connect-boxes.is-focus { color: #fff !important; }
+.tv .connect .connect-boxes.is-focus::before { content: none; }
+.tv .connect-boxes .tv-field-input { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.tv .connect-boxes.is-open .tv-field-input { pointer-events: auto; }
+.tv .connect-box { width: 104px; height: 128px; margin: 0 8px; border-radius: 14px; background: #1c1c1c; font-size: 64px; font-weight: 600; }
+.tv .connect-box.is-next { background: #4a4a4a; }
+.tv .connect-boxes.is-focus .connect-box.is-next { background: #fff; color: #000; }
+.tv .connect-box:nth-child(4) { margin-right: 44px; }
+.tv .connect-note { height: 44px; line-height: 44px; margin: 28px 0 0; font-size: 32px; font-weight: 600; white-space: nowrap; }
+.tv .connect-trouble { margin-top: 12px; }
+
+/* The next episode. */
+.tv .next { right: 72px; bottom: 64px; padding: 28px; border-radius: 18px; }
+.tv .next .face { width: 352px; }
+.tv .next-text { width: 520px; margin-left: 32px; }
+.tv .next-line { font-size: 32px; line-height: 1.25; }
+.tv .next-name { font-size: 28px; line-height: 1.3; margin-top: 6px; }
+.tv .next-buttons .btn { margin: 20px 16px 0 0; }
+
+/* Pick for me: the takeover, as large as the screen. */
+.tv.is-pick .picture { width: 1920px; --fade-from: 720px; --fade-mid: 940px; --fade-to: 1080px;
+  --edge: linear-gradient(90deg, rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.14) 20%, rgb(0 0 0 / 0.3) 40%, rgb(0 0 0 / 0.5) 54%, rgb(0 0 0 / 0.88) 70%, #000 80%);
+  --edge-shade: linear-gradient(90deg, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.86) 20%, rgb(0 0 0 / 0.7) 40%, rgb(0 0 0 / 0.5) 54%, rgb(0 0 0 / 0.12) 70%, transparent 80%); }
+.tv.is-pick .stage-text { top: 520px; }
+.tv .stage-actions .btn.pick-other:not(.is-focus) { background: none; color: #fff; }
+
+/* A question, after holding OK, and the choices of a setting. */
+.tv .ask h1 { font-size: 44px; }
+.tv .is-row .ask-note { margin-top: 16px; }
+.tv .is-list .ask-note { margin: -14px 0 22px 30px; }
+.tv .is-row .ask-buttons { margin-top: 32px; }
+.tv .is-row .btn { margin: 8px 12px 0; }
+.tv .is-list .ask-box { width: 820px; }
+.tv .is-list h1 { margin: 0 0 24px 30px; }
+.tv .is-list .ask-buttons { max-height: 800px; }
+.tv .is-list .btn { height: 72px; padding: 0 30px; font-size: 32px; }
+
+/* Search: pure black, left field + words, right 3-column card wall always in view above the OS keyboard. */
+.tv.is-search { background: #000; }
+.tv .search-menu { position: absolute; left: 144px; top: 44px; width: 634px; }
+.tv .query-line { display: flex; align-items: center; height: 60px; margin-bottom: 20px; }
+.tv .voice-btn { width: 60px; height: 60px; padding: 0; margin-right: 14px; justify-content: center; border-radius: 10px; background: #1c1c1c; color: #fff; flex: none; }
+.tv .voice-btn .icon { width: 30px; height: 30px; }
+.tv .search-menu .tv-field { position: relative; z-index: 0; flex: 1; min-width: 0; height: 60px; border-radius: 10px; padding: 0 20px; background: #1c1c1c; color: #fff; display: flex; align-items: center; transition: transform var(--t-press) var(--ease); }
+.tv .search-menu .tv-field-input { display: block; width: 100%; height: 100%; font-size: 34px; font-weight: 600; line-height: 60px; color: inherit; background: transparent; caret-color: #fff; pointer-events: none; }
+.tv .search-menu .tv-field.is-open .tv-field-input { pointer-events: auto; }
+.tv .search-menu .tv-field-input::-webkit-input-placeholder { color: var(--quiet); opacity: 1; }
+.tv .search-menu .tv-field-input::placeholder { color: var(--quiet); opacity: 1; }
+.tv .search-menu .tv-field.is-focus .tv-field-input::-webkit-input-placeholder { color: rgba(0, 0, 0, 0.55); opacity: 1; }
+.tv .search-menu .tv-field.is-focus .tv-field-input::placeholder { color: rgba(0, 0, 0, 0.55); opacity: 1; }
+.tv .search-menu .tv-field.is-open { background: #1c1c1c; color: #fff !important; }
+.tv .search-menu .tv-field.is-open::before { content: none; }
+.tv .search-menu .tv-field.is-open .tv-field-input::-webkit-input-placeholder { color: var(--quiet); opacity: 1; }
+.tv .search-menu .tv-field.is-open .tv-field-input::placeholder { color: var(--quiet); opacity: 1; }
+.tv .search-words { margin-top: 0; }
+.tv .search-word { display: block; width: 100%; height: 60px; line-height: 60px; padding: 0 18px; border-radius: 10px; font-size: 30px; font-weight: 600; color: #fff; background: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.tv .search-window { position: absolute; left: 838px; top: 34px; width: 988px; bottom: 0; overflow: hidden; }
+.tv .search-wall { position: relative; padding: 10px 10px 60px 10px; transition: transform var(--t-move) var(--ease); will-change: transform; }
+.tv .search-wall .row { padding-bottom: 44px; }
+.tv .search-wall .row:last-child { padding-bottom: 0; }
+.tv .search-wall .row h2 { font-size: 30px; font-weight: 600; height: 56px; line-height: 56px; margin-bottom: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tv .search-line { display: flex; margin-bottom: 28px; }
+.tv .search-line:last-child { margin-bottom: 0; }
+.tv .search-wall .card { width: 304px; flex: none; margin-right: 28px; }
+.tv .search-wall .card:last-child { margin-right: 0; }
+.tv .search-wall .card .face { width: 304px; height: 171px; }
+
+.tv .player { padding: 64px 96px 56px; }
+.tv .player-top h1 { font-size: 44px; line-height: 1.2; }
+.tv .player-title p { font-size: 30px; white-space: pre; margin-top: 6px; }
+.tv .player-back { display: none; }
+.tv .player-words { bottom: 76px; --words-up: -186px; font-size: 48px; }
+.tv .player-words.is-small { font-size: 38px; }
+.tv .player-words.is-large { font-size: 64px; }
+.tv .has-panel .player-words { bottom: auto; top: 90px; }
+.tv .player-line { font-size: 30px; }
+.tv .player-track { height: 10px; margin: 0 30px; }
+.tv .player-knob::before { width: 30px; height: 30px; left: -15px; top: -15px; opacity: 0; }
+.tv .is-on-line .player-knob::before { opacity: 1; }
+.tv .player-part { margin-bottom: 12px; }
+.tv .player-offer { height: 60px; margin-bottom: 26px; }
+.tv .player-offer .btn { margin-left: 20px; }
+.tv .player-bar { margin-top: 24px; height: 84px; }
+.tv .player-left { margin-left: -18px; }
+.tv .player-bar .round { width: 84px; height: 84px; }
+.tv .player-bar .round .icon { width: 46px; height: 46px; }
+.tv .player-left .player-toggle { margin: 0 12px; }
+.tv .player-bar .player-toggle .icon { width: 60px; height: 60px; }
+.tv .player-say { font-size: 30px; }
+.tv .player-error p { font-size: 40px; line-height: 1.3; }
+.tv .player-error-buttons { margin-top: 32px; }
+.tv .player-error-buttons .btn { margin: 0 12px; }
+
+.tv .about { position: absolute; left: 144px; top: 64px; width: 1632px; font-size: 32px; }
+.tv .about h1 { font-size: 52px; font-weight: 600; }
+.tv .about > * + * { margin-top: 28px; }
+.tv .about-logo { width: 460px; }
+.tv .about-buttons { gap: 16px; }
+.tv .row-head-empty { width: 320px; height: 28px; margin-bottom: 26px; }
+.view-tv .away-bar { top: 36px; padding: 14px 32px; font-size: 28px; }

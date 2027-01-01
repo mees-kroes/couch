@@ -1,0 +1,88 @@
+# Couch: finished pages in front of an AIOStreams server.
+# Put your own settings in a drop-in (systemctl edit couch), not in here. See README.md.
+[Unit]
+Description=Couch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/usr/local/bin/couch
+# A fixed user, so that `couch admin ...`, run as that user, can open the same files.
+User=couch
+Group=couch
+StateDirectory=couch
+StateDirectoryMode=0700
+UMask=0077
+
+# Read by systemd itself, and visible to this service only.
+LoadCredential=households.json:/etc/couch/households.json
+# The TMDB token may be left out of this one, but systemd wants the file to be there.
+LoadCredential=metadata.env:/etc/couch/metadata.env
+
+Environment=COUCH_LISTEN=127.0.0.1:4185
+Environment=COUCH_SITE_DIR=/usr/local/share/couch/site
+Environment=COUCH_AIO_URL=http://127.0.0.1:3000/jellyfin
+# Required when COUCH_HOSTS names a non-local host; the proxy must set and overwrite this header.
+Environment=COUCH_CLIENT_IP_HEADER=x-real-ip
+# Set these in the drop-in:
+#Environment=COUCH_HOSTS=couch.example.org
+#Environment=COUCH_COUNTRY=NL
+#Environment=COUCH_LANGUAGE=nl
+#Environment=COUCH_LOGO_HOSTS=logos.example.org
+# Set to cet only if the Live TV guide sends Central European wall-clock times marked as UTC (default utc).
+#Environment=COUCH_GUIDE_CLOCK=cet
+# Packaged TV/mobile apps (off by default). Enable `tizen` only if using the packaged Samsung Tizen app:
+# it refuses SamsungBrowser and web Referers, but TV models whose built-in browser shares the Tizen WebView UA cannot be told apart from Origin: null.
+#Environment=COUCH_CORS_ORIGINS=https://localhost,capacitor://localhost,tizen
+
+# Threads that come and go must give their memory back, or the service grows until it hangs against MemoryHigh.
+Environment=MALLOC_ARENA_MAX=2
+Environment=MALLOC_MMAP_THRESHOLD_=262144
+Environment=MALLOC_TRIM_THRESHOLD_=262144
+
+# Also after it stopped itself because it no longer answered (exit code 70).
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+
+# Large pictures need up to 25 MB each while they are resized, two at a time.
+MemoryHigh=384M
+MemoryMax=512M
+# 64 for answers, and 24 pieces of background work with up to 8 requests each.
+TasksMax=512
+# One stranger may keep 256 answers open. With the usual 1024 files a handful of them would shut out everybody.
+LimitNOFILE=65536
+CPUWeight=50
+
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+PrivateIPC=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+[Install]
+WantedBy=multi-user.target

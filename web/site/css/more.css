@@ -1,0 +1,201 @@
+/* Shared styles loaded after the view stylesheets: active menu items, card marks, History, Why, and wordmark sizing. */
+
+/* A. The menu stands still, and the page you are on is lit up.
+   TV: solid white is only for the spot the remote is on. The page you are on gets a soft fill, so there are never two white things. */
+.tv .rail .rail-item.is-current { color: #fff; }
+.tv .rail .rail-item.is-current::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 92px; z-index: -1; border-radius: inherit; background: rgb(255 255 255 / 0.18); }
+.tv .rail.is-open .rail-item.is-current::before { right: 0; width: auto; }
+.tv .rail .rail-item.is-current.is-focus { color: #000 !important; }
+.tv .rail .rail-item.is-current.is-focus::before { background: #fff; }
+
+.desk .rail .rail-item.is-current { color: #000 !important; }
+.desk .rail .rail-item.is-current::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: -1; border-radius: inherit; background: #fff; }
+.desk .rail:hover .rail-item.is-current:hover { background: transparent; color: #000 !important; }
+
+.phone .tabs .tab.is-current { color: #000 !important; }
+.phone .tabs .tab.is-current::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: -1; border-radius: inherit; background: #fff; }
+
+/* A. Phone Pick for me button at the top of Home, and History line on the person's page. */
+.phone-pick-top { position: absolute; z-index: 3; right: 16px; top: calc(12px + env(safe-area-inset-top)); width: 44px; height: 44px; background: rgb(0 0 0 / 0.56); color: #fff; }
+.phone .me-line { position: relative; z-index: 0; display: flex; align-items: center; justify-content: space-between; width: calc(100% + 20px); min-height: 58px; padding: 8px 10px; margin: 0 -10px; border-radius: 8px; }
+.phone .me-line { font-weight: 600; }
+.phone .me-history .icon { width: 20px; height: 20px; color: var(--quiet); }
+
+/* The page behind the search menu is only a hint of colour: nothing on it can be read. */
+.desk .below .stage-text, .desk .below .desk-rows, .phone .below .phone-page { opacity: 0; }
+
+/* C. Context menu triggers: suppress touch selection/callout on phone, desktop dots on episodes & history lines. */
+.phone [data-ctx] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.desk .episode-box { position: relative; }
+.desk .episode-box .episode { width: 100%; }
+.desk .episode-box .card-dots { position: absolute; right: 10px; top: 10px; opacity: 0; transition: opacity var(--t-fade) var(--ease); }
+.desk .episode-box:hover .card-dots, .desk .episode-box:focus-within .card-dots { opacity: 1; }
+.desk .history-main-box { position: relative; flex: 1; min-width: 0; display: flex; }
+.desk .history-main-box .card-dots { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); opacity: 0; transition: opacity var(--t-fade) var(--ease); }
+.desk .history-main-box:hover .card-dots, .desk .history-main-box:focus-within .card-dots { opacity: 1; }
+.ask .btn.is-current .icon { color: inherit; }
+
+/* D. Watched & Not for me: when on, the icon is filled, just like Save. Never the whole button: on a TV that is only the one the remote is on. */
+.btn-watched.is-watched-on .icon { border-radius: 50%; padding: 0.17em; background: #fff; color: #1c1c1c; stroke-width: 3.4; }
+.btn-dislike.is-disliked-on .icon { fill: currentColor; }
+.btn-watched.is-watched-on.is-focus .icon, .btn-watched.is-watched-on:focus-visible .icon { background: #000; color: #fff; }
+.phone:not(.is-keys) .btn-watched.is-watched-on:focus-visible .icon { background: #fff; color: #1c1c1c; }
+
+/* Title & Pick action rows: wrap cleanly to a second line at any width without running out of the picture. */
+.tv.is-title .stage-actions { flex-wrap: wrap; gap: 0; height: auto; min-height: 60px; width: 1700px; max-width: 1700px; margin: 22px 0 -14px -20px; }
+.tv.is-title .stage-actions .btn { margin: 0 0 14px 20px; }
+.tv.is-title.has-two-action-lines .stage-text { top: 88px; }
+.tv.is-pick .stage-actions { gap: 0; width: 1400px; }
+.tv.is-pick .stage-actions .btn + .btn { margin-left: 20px; }
+.tv .stage-actions .btn.pick-dislike:not(.is-focus) { background: none; color: #fff; }
+
+.desk-title .stage { height: auto; min-height: var(--top); }
+.desk-title .stage-text { position: relative; left: auto; top: auto; width: auto; max-width: calc(100cqw - var(--side) - 40px); padding: calc(var(--top) * 0.16) 40px 24px var(--side); }
+.desk-title .stage-actions, .desk.is-pick .stage-actions { flex-wrap: wrap; height: auto; min-height: 38px; width: auto; max-width: calc(100cqw - var(--side) - 40px); }
+
+.phone .pick-row { display: flex; gap: 10px; width: 100%; }
+.phone .pick-row .btn { flex: 1 1 0; width: auto; }
+
+/* Short bottom notice with optional Undo button (reuses .notice from base.css). */
+.notice.is-action { display: flex; align-items: center; justify-content: center; text-align: left; }
+.notice-action { margin-left: 14px; color: #fff; flex: none; }
+.tv .notice { bottom: 48px; max-width: 80%; padding: 18px 32px; border-radius: 12px; font-size: 30px; }
+.tv .notice.is-action { padding: 12px 16px 12px 32px; }
+.tv .notice-action { margin-left: 20px; }
+.ep-check { position: absolute; right: 8px; top: 8px; z-index: 2; width: 24px; height: 24px; border-radius: 50%; background: #fff; color: #000; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.ep-check .icon { width: 15px; height: 15px; stroke-width: 2.4; }
+.tv .ep-check { right: 12px; top: 12px; width: 34px; height: 34px; }
+.tv .ep-check .icon { width: 22px; height: 22px; }
+
+/* F. Coming soon (`list_soon`) release date caption on cards. */
+.card-soon { position: absolute; left: 10px; bottom: 8px; z-index: 2; padding: 2px 8px; border-radius: 6px; background: rgb(0 0 0 / 0.72); color: var(--soft); font-size: 13px; font-weight: 600; pointer-events: none; }
+.tv .card-soon { left: 14px; bottom: 12px; padding: 4px 12px; border-radius: 8px; font-size: 28px; }
+.phone .card-soon { left: 8px; bottom: 6px; font-size: 12px; }
+
+/* Which did you like? An empty ring in the corner of the card, and a white one with a tick once it is chosen. */
+.card-tick { position: absolute; right: 8px; top: 8px; z-index: 2; box-sizing: border-box; width: 28px; height: 28px; border: 2px solid #fff; border-radius: 50%; background: rgba(0, 0, 0, 0.55); color: #000; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.card-tick .icon { width: 16px; height: 16px; stroke-width: 2.6; visibility: hidden; }
+.card.is-ticked .card-tick { background: #fff; }
+.card.is-ticked .card-tick .icon { visibility: visible; }
+.tv .card-tick { right: 14px; top: 14px; width: 48px; height: 48px; border-width: 4px; }
+.tv .card-tick .icon { width: 28px; height: 28px; }
+.desk .card-box.is-tick .card-dots { right: 44px; }
+
+/* E. History page. */
+.history { max-width: 920px; }
+.history-head { margin-bottom: 24px; }
+.history-note { color: var(--quiet); margin-top: 8px; }
+.history-month { margin-top: 26px; }
+.history-month h2 { margin-bottom: 12px; color: var(--soft); }
+.history-row { display: flex; align-items: center; gap: 16px; margin-bottom: 10px; transition: opacity var(--t-fade) var(--ease); }
+.history-row.is-dimmed { opacity: 0.42; }
+.history-main { position: relative; z-index: 0; flex: 1; min-width: 0; display: flex; align-items: center; gap: 16px; padding: 8px 12px; border-radius: 10px; text-align: left; }
+.history-pic { position: relative; width: 128px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #1c1c1c; flex: none; display: flex; align-items: center; justify-content: center; }
+.history-pic .art { width: 100%; height: 100%; object-fit: cover; }
+.history-pic.is-poster .art { object-position: 50% 20%; }
+.history-pic-text { padding: 6px; font-size: 12px; font-weight: 600; text-align: center; color: var(--soft); }
+.history-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.history-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.history-meta { color: var(--quiet); }
+.history-check { position: relative; z-index: 0; width: 42px; height: 42px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; background: var(--lift); color: var(--quiet); }
+.history-check .icon { width: 20px; height: 20px; stroke-width: 2.2; opacity: 0; }
+.history-check.is-checked .icon, .history-check.is-disliked .icon { opacity: 1; }
+.history-check.is-focus:not(.is-checked):not(.is-disliked) .icon, .desk .history-check:not(.is-checked):not(.is-disliked):hover .icon { opacity: 0.3; } /* a hint of what pressing does */
+.history-check.is-checked, .history-check.is-disliked { background: #fff; color: #000; }
+.history-check.is-focus { color: #000 !important; }
+.tv .history-check.is-checked:not(.is-focus), .tv .history-check.is-disliked:not(.is-focus) { background: var(--lift-more); color: #fff; }
+.history-main.is-focus .history-meta { color: rgb(0 0 0 / 0.72); }
+.history-empty { color: var(--quiet); margin-top: 24px; }
+
+.tv .history-window { position: absolute; left: 144px; right: 96px; top: 64px; bottom: 0; overflow: hidden; }
+.tv .history-scroller { transition: transform var(--t-move) var(--ease); padding-bottom: 120px; }
+.tv .history { max-width: 1400px; }
+.tv .history h1 { font-size: 52px; font-weight: 600; }
+.tv .history-note { font-size: 28px; }
+.tv .history-month h2 { font-size: 32px; font-weight: 600; margin-bottom: 16px; }
+.tv .history-row { gap: 0; margin-bottom: 14px; }
+.tv .history-main { gap: 0; padding: 14px 20px; border-radius: 14px; font-size: 32px; }
+.tv .history-info { margin-left: 24px; }
+.tv .history-pic { width: 210px; border-radius: 10px; }
+.tv .history-pic-text { font-size: 28px; }
+.tv .history-meta { font-size: 28px; }
+.tv .history-check { width: 68px; height: 68px; margin-left: 24px; }
+.tv .history-check .icon { width: 34px; height: 34px; }
+.tv .history-empty { font-size: 30px; }
+
+.desk .history { padding: 36px 40px 80px var(--side); }
+.desk .history h1 { font-size: 30px; font-weight: 600; }
+.desk .history-note { font-size: 15px; }
+.desk .history-month h2 { font-size: 18px; font-weight: 600; }
+.desk .history-main { font-size: 17px; }
+.desk .history-main:hover { background: var(--lift); }
+.desk .history-main:focus-visible { background: #fff; color: #000; }
+.desk .history-main:focus-visible .history-meta { color: rgb(0 0 0 / 0.72); }
+.desk .history-meta { font-size: 14px; }
+.desk .history-check:hover { background: var(--lift-more); }
+.desk .history-check.is-checked:hover, .desk .history-check.is-disliked:hover { background: #fff; }
+.desk .history-check:focus-visible { background: #fff; color: #000; }
+
+.phone .history { padding: 16px 18px 40px; }
+.phone .history h1 { font-size: 26px; font-weight: 600; }
+.phone .history-note { font-size: 14px; }
+.phone .history-month h2 { font-size: 17px; font-weight: 600; }
+.phone .history-row { gap: 10px; }
+.phone .history-main { gap: 12px; padding: 6px 4px; font-size: 16px; }
+.phone .history-pic { width: 96px; }
+.phone .history-meta { font-size: 13px; }
+.phone .history-check { width: 38px; height: 38px; }
+
+/* H. Why is this here (#/why): plain readable desktop diagnostic page. */
+.why-wrap { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: auto; background: #000; color: #fff; padding: 32px 40px 80px; }
+.why-page { max-width: 1120px; margin: 0 auto; font-size: 15px; line-height: 1.5; }
+.why-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.why-head h1 { font-size: 26px; font-weight: 600; }
+.why-actions { display: flex; gap: 10px; }
+.why-section { margin-bottom: 28px; padding: 16px 20px; border-radius: 10px; background: #141414; }
+.why-section h2 { font-size: 18px; font-weight: 600; margin-bottom: 12px; }
+.why-sub { font-size: 15px; font-weight: 600; margin: 14px 0 8px; color: var(--soft); }
+.why-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.why-table th, .why-table td { text-align: left; padding: 6px 10px; vertical-align: top; }
+.why-table th { color: var(--quiet); font-weight: 600; }
+.why-table tbody tr:nth-child(odd) { background: rgb(255 255 255 / 0.04); }
+.why-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.why-kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.why-kv dt { color: var(--quiet); font-weight: 600; }
+.why-kv dd { margin: 0; }
+.why-list { margin: 0; padding-left: 20px; }
+.why-item { margin-bottom: 4px; padding: 2px 6px; border-radius: 6px; }
+.why-muted { color: var(--quiet); }
+.why-extra { font-size: 12px; color: var(--quiet); margin-top: 2px; }
+.why-extra-block { margin-top: 8px; font-size: 13px; }
+.is-why-target { background: rgb(255 255 255 / 0.18) !important; }
+.tv .why-page { font-size: 28px; max-width: 1600px; }
+.tv .why-head h1 { font-size: 44px; }
+.tv .why-section h2 { font-size: 32px; }
+.tv .why-table, .tv .why-sub, .tv .why-extra, .tv .why-extra-block { font-size: 28px; }
+
+/* Our own name: top left where people pick who is watching, above the question where a device asks for its code, and on About. */
+.our-name { display: block; width: auto; height: 34px; }
+.tv .our-name { height: 56px; }
+.phone .our-name { height: 30px; }
+.opening .our-name { position: absolute; left: 68px; top: 44px; }
+.tv .opening .our-name { left: 144px; top: 64px; }
+.phone .opening .our-name { left: 18px; top: calc(22px + env(safe-area-inset-top)); }
+.connect .our-name { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0 auto 30px; }
+.tv .connect { top: 150px; }
+.about .our-name { height: 46px; margin-bottom: 28px; }
+.tv .about .our-name { height: 74px; margin-bottom: 40px; }
+.phone .about .our-name { height: 40px; }
+/* TMDB asks that its logo is less prominent than the app's own. */
+.about .about-logo { width: 116px; }
+.tv .about .about-logo { width: 190px; }
+
+/* Next-to-watch episode mark: flat #1c1c1c plate with house-style corners, zero size shift; stays dark on TV. */
+.phone .episode { width: calc(100% + 20px); padding: 10px; margin: 0 -10px; border-radius: var(--round); }
+.phone .episode[aria-current="true"] { background: #1c1c1c; }
+.desk .episode { border-radius: var(--round); }
+.desk .episode[aria-current="true"] { background: #1c1c1c; }
+.desk .episode[aria-current="true"]:hover { background: var(--lift); }
+.tv .row-episodes .track { margin-left: -10px; }
+.tv .row-episodes .card { width: 404px; padding: 10px; border-radius: var(--round); }
+.tv .row-episodes .card[aria-current="true"] { background: #1c1c1c; }

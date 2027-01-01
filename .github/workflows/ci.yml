@@ -1,0 +1,180 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  # release.yml runs all of this first.
+  workflow_call:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  service:
+    name: Service (Rust)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install pinned Rust toolchain
+        working-directory: service
+        run: rustup show active-toolchain
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+            service/target/
+          key: rust-${{ runner.os }}-${{ hashFiles('service/rust-toolchain.toml', 'service/Cargo.lock') }}
+          restore-keys: |
+            rust-${{ runner.os }}-
+
+      - name: Format check
+        working-directory: service
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        working-directory: service
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      - name: Tests
+        working-directory: service
+        run: cargo test --locked --workspace
+
+  web:
+    name: Web front end
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Web tests
+        working-directory: web
+        run: ./scripts/test.sh
+
+      - name: Check generated files are up to date
+        working-directory: web
+        run: |
+          node scripts/faces.mjs
+          node scripts/languages.mjs
+          node scripts/preload.mjs
+          git diff --exit-code -- site/js/faces.js site/lang/index.js site/index.html
+
+      - name: Bridge unit tests and copy check
+        run: |
+          node apps/bridge/couch-player.test.js
+          cmp -s apps/bridge/couch-player.js web/site/js/couch-player.js
+
+  start-scripts:
+    name: Start scripts of the containers
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: What comes out of the settings
+        run: ./docker/test.sh
+
+      - name: Compose file
+        run: |
+          cp .env.example .env
+          docker compose config --quiet
+          docker compose config | grep -q 'COMPOSE_PROFILES: ""'
+          if docker compose config --services | grep -x pictures; then exit 1; fi
+          echo 'COMPOSE_PROFILES=pictures' >> .env
+          docker compose config | grep -q 'COMPOSE_PROFILES: pictures'
+          docker compose config --services | grep -qx pictures
+
+  compat:
+    name: Old TVs build (Chromium 56)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/compat/package-lock.json
+
+      - name: Install compat dependencies
+        working-directory: apps/compat
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Compatibility check
+        working-directory: apps/compat
+        run: node check.mjs --site ../../web/site
+
+      - name: Samsung player and polyfill tests
+        working-directory: apps/compat
+        run: |
+          node tizen-runtime.test.js
+          node --test polyfills/*.test.mjs
+
+      - name: Build Chromium 56 bundle
+        working-directory: apps/compat
+        run: |
+          node build.mjs --no-sample --site ../../web/site --out ./t56
+          test -f t56/index.html
+          test -f t56/js/app.js
+          test -f t56/js/tizen.js
+          test -f t56/js/UNICODE-LICENSE.txt
+          test -f t56/css/app.css
+
+  android:
+    name: Android (debug build and JVM tests)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build debug APK
+        run: |
+          mkdir -p "$RUNNER_TEMP/gradle-cache"
+          COUCH_GRADLE_CACHE_VOL="$RUNNER_TEMP/gradle-cache" ./apps/android/build-apk.sh
+
+      - name: Run JVM unit tests
+        run: |
+          COUCH_GRADLE_CACHE_VOL="$RUNNER_TEMP/gradle-cache" ./apps/android/scripts/run-tests.sh
+
+      - name: Publishing an APK
+        run: python3 -I apps/android/scripts/write-manifest.test.py
+
+  docker:
+    name: Docker image (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [service, web, pictures]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: ${{ matrix.target }}
+          push: false
+          cache-from: type=gha,scope=ci-${{ matrix.target }}
+          cache-to: type=gha,mode=max,scope=ci-${{ matrix.target }}

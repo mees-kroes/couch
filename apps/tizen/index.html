@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, height=1080, initial-scale=1">
+<title>Couch</title>
+<style id="shell-boot-css">
+@font-face{font-family:Figtree;font-style:normal;font-weight:400;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2");}
+@font-face{font-family:Figtree;font-style:normal;font-weight:600;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2");}
+*,*::before,*::after{box-sizing:border-box;}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000000;color:#ffffff;font-family:Figtree,sans-serif;-webkit-font-smoothing:antialiased;}
+[hidden]{display:none !important;}
+#av-player{position:fixed;top:0;left:0;width:1920px;height:1080px;z-index:0;visibility:hidden;}
+#frame{position:relative;z-index:1;}
+html.has-video,html.has-video body,html.has-video #frame,html.has-video #screen,html.has-video .tv,html.has-video .player{background:transparent !important;}
+html.has-video #av-player{visibility:visible;}
+.shell-overlay{position:fixed;top:0;left:0;right:0;bottom:0;z-index:20;background:#000000;color:#ffffff;font-family:Figtree,sans-serif;font-size:32px;line-height:1.35;display:flex;align-items:center;justify-content:center;}
+.shell-overlay .shell-box{width:1120px;padding:0 40px;}
+.shell-overlay h1{margin:0 0 20px 0;font-size:54px;font-weight:600;line-height:1.15;color:#ffffff;}
+.shell-overlay .shell-hint{margin:0 0 44px 0;font-size:32px;font-weight:400;color:#a3a3a3;}
+.shell-overlay .shell-field{display:block;width:100%;height:92px;padding:0 32px;margin:0;border:0;border-radius:12px;background:#1c1c1c;color:#ffffff;font-family:Figtree,sans-serif;font-size:36px;font-weight:600;outline:none;}
+.shell-overlay .shell-field::-webkit-input-placeholder{color:#707070;}
+.shell-overlay .shell-field.shell-focus,.shell-overlay .shell-field:focus{background:#ffffff;color:#000000;}
+.shell-overlay .shell-error{min-height:48px;margin:22px 0 34px 0;font-size:30px;font-weight:600;color:#d2d2d2;}
+.shell-overlay .shell-actions{display:flex;align-items:center;}
+.shell-overlay .shell-actions>*+*{margin-left:24px;}
+.shell-overlay .shell-btn{display:inline-flex;align-items:center;justify-content:center;height:76px;padding:0 42px;margin:0;border:0;border-radius:12px;background:rgba(255,255,255,0.16);color:#ffffff;font-family:Figtree,sans-serif;font-size:32px;font-weight:600;outline:none;cursor:default;}
+.shell-overlay .shell-btn-quiet{background:transparent;color:#a3a3a3;}
+.shell-overlay .shell-btn.shell-focus,.shell-overlay .shell-btn:focus{background:#ffffff;color:#000000;}
+</style>
+<style id="shell-cached-css"></style>
+<!-- Official Samsung Smart TV WebAPI library (provided by the TV runtime; absent in desktop browsers). -->
+<script src="$WEBAPIS/webapis/webapis.js"></script>
+<script defer src="loader.js"></script>
+</head>
+<body>
+  <object id="av-player" type="application/avplayer" aria-hidden="true"></object>
+
+  <main id="setup" class="shell-overlay" hidden>
+    <div class="shell-box">
+      <h1 id="setup-title"></h1>
+      <p id="setup-hint" class="shell-hint"></p>
+      <input id="server-input"
+             class="shell-field"
+             type="text"
+             inputmode="url"
+             autocomplete="off"
+             autocapitalize="none"
+             spellcheck="false"
+             placeholder="couch.example.org">
+      <p id="setup-error" class="shell-error" role="alert"></p>
+      <div class="shell-actions">
+        <button id="btn-connect" class="shell-btn" type="button"></button>
+        <button id="btn-cancel" class="shell-btn shell-btn-quiet" type="button" hidden></button>
+      </div>
+    </div>
+  </main>
+
+  <section id="offline" class="shell-overlay" hidden>
+    <div class="shell-box">
+      <h1 id="offline-title"></h1>
+      <p id="offline-hint" class="shell-hint"></p>
+      <div class="shell-actions">
+        <button id="btn-retry" class="shell-btn" type="button"></button>
+        <button id="btn-change" class="shell-btn shell-btn-quiet" type="button"></button>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

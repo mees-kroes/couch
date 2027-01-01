@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Couch</string>
+    <string name="setup_title">Waar staat Couch?</string>
+    <string name="setup_hint">Vul het adres van je Couch-server in, bijvoorbeeld couch.example.org. Dit doe je maar één keer.</string>
+    <string name="setup_placeholder">couch.example.org</string>
+    <string name="setup_connect">Open Couch</string>
+    <string name="setup_cancel">Terug</string>
+    <string name="setup_bad_address">Dat adres klopt niet. Probeer bijvoorbeeld couch.example.org.</string>
+    <string name="offline_title">Couch is niet bereikbaar</string>
+    <string name="offline_hint">Kijk of je Couch-server aan staat en op hetzelfde netwerk zit.</string>
+    <string name="offline_retry">Opnieuw proberen</string>
+    <string name="offline_change">Adres wijzigen</string>
+    <string name="update_perm_prompt">Couch houdt zichzelf bij. Zet dat één keer aan.</string>
+    <string name="update_perm_allow">Aanzetten</string>
+    <string name="update_perm_later">Later</string>
+    <string name="pip_back_10">10 seconden terug</string>
+    <string name="pip_play">Afspelen</string>
+    <string name="pip_pause">Pauzeren</string>
+    <string name="pip_forward_10">10 seconden vooruit</string>
+    <string name="card_channel">De film die speelt</string>
+    <string name="keep_channel">Op je telefoon</string>
+    <string name="keep_stop">Stoppen</string>
+    <string name="keep_notif_coming">Komt binnen…</string>
+    <string name="keep_notif_more">%1$s (+%2$d)</string>
+</resources>

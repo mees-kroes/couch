@@ -1,0 +1,17 @@
+[package]
+name = "recommender"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+publish = false
+license = "MIT"
+description = "Pure, deterministic v1 home and watchlist recommender for Couch."
+
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1.0.157"
+
+[lints]
+workspace = true

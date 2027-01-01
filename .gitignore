@@ -1,0 +1,17 @@
+.env
+secrets/*
+!secrets/*.example
+state/
+*.db
+*.db-wal
+*.db-shm
+*.backup
+compose.override.yaml
+tv.json
+web-app-dist/
+*.jks
+*.keystore
+*.p12
+*.pass
+.DS_Store
+Thumbs.db

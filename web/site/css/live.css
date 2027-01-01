@@ -1,0 +1,115 @@
+/* Live TV browse page across TV (4-column virtualized wall), Desktop (auto-column virtualized grid),
+   and Phone (96px rows), plus shared live player error/trouble controls. Pure black, flat, no borders/shadows/glow. */
+
+/* Live picture inside .face (TV/Desktop/Search) or .channel-pic (Phone). */
+.live-tile { display: block; text-align: left; }
+.live-pic { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; background: #161616; }
+.live-pic.is-no-pic { background: #1c1c1c; }
+/* An old TV gives a face its height as padding: only what lies loose in it is as tall as it is. */
+.live-face > .live-pic { position: absolute; left: 0; top: 0; }
+.live-still { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--t-fade) var(--ease); }
+.live-still.is-loaded { opacity: 1; }
+
+/* No still picture: dark tile with the channel logo in the middle (~22% corner radius). */
+.live-center { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; padding: 16px; --ch-h: 64px; --ch-max-w: 70%; --ch-r: 14px; --ch-r-wide: 10px; --ch-pad: 6px 10px; }
+
+/* Thin progress line along the lower edge of the picture inside .face. */
+.face.live-face > .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 0; background: rgba(255, 255, 255, 0.28); z-index: 2; }
+.live-tile.is-focus .live-face::after { z-index: 3; }
+
+/* Line 1: grey tabular number + white channel name. Line 2: what is on (or event start + league). */
+.live-meta { display: block; margin-top: 8px; min-width: 0; }
+.live-title { display: flex; align-items: baseline; min-width: 0; font-size: 15px; font-weight: 600; line-height: 22px; color: #fff; }
+.live-num { flex: none; margin-right: 0.45em; color: var(--quiet); font-weight: 600; font-variant-numeric: tabular-nums; }
+.live-name { min-width: 0; flex: 1; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-sub { display: block; margin-top: 2px; font-size: 14px; font-weight: 400; line-height: 20px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Chips: text only. Chosen = white on subtle grey; others = quiet grey, no fill. */
+.live-chip { display: inline-flex; align-items: center; flex: none; background: transparent; color: var(--quiet); font-weight: 600; white-space: nowrap; }
+.live-chip.is-current { color: #fff !important; background: rgba(255, 255, 255, 0.14); }
+.live-chip.is-current::before { content: none; }
+
+/* TV (1920x1080, Chromium 56): no grid, no inset, no flex gap, no aspect-ratio, all text >= 28px. */
+.tv .live-window { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; }
+.tv .live-window::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 124px; z-index: 3; background: linear-gradient(90deg, #000 96px, transparent); pointer-events: none; }
+.tv .live-window::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 52px; z-index: 3; background: linear-gradient(180deg, #000 22px, transparent 48px); pointer-events: none; }
+.tv .live-body { position: relative; padding: 52px 96px 440px 144px; transition: transform var(--t-move) var(--ease); will-change: transform; }
+.tv .live-chips-wrap { margin-bottom: 34px; }
+.tv .live-chip-row { position: relative; height: 60px; }
+.tv .live-chip-row + .live-chip-row { margin-top: 12px; }
+.tv .live-chip-track { position: relative; display: flex; align-items: center; transition: transform var(--t-move) var(--ease); will-change: transform; }
+.tv .live-chip { height: 60px; padding: 0 26px; border-radius: 10px; font-size: 28px; line-height: 60px; margin-right: 10px; }
+.tv .live-chip:last-child { margin-right: 0; }
+.tv .live-chip.is-focus { color: #000 !important; background: transparent; }
+.tv .live-chip.is-focus::before { content: ""; }
+/* A layer of its own: an old TV would otherwise draw every tile apart, and forget the round corners. */
+.tv .live-wall { position: relative; will-change: transform; }
+.tv .live-grid-row { position: absolute; left: 0; right: 0; display: flex; align-items: flex-start; height: 312px; }
+.tv .live-wall .live-tile { width: 400px; flex: none; margin-right: 26px; }
+.tv .live-wall .live-tile:last-child { margin-right: 0; }
+.tv .live-wall .live-face { width: 400px; height: 225px; }
+.tv .live-center { padding: 24px; --ch-h: 96px; --ch-max-w: 70%; --ch-r: 21px; --ch-r-wide: 14px; --ch-pad: 10px 16px; }
+.tv .live-center .ch-logo { font-size: 46px; }
+.tv .live-center .ch-logo-text { font-size: 34px; }
+.tv .search-wall .live-center { padding: 18px; --ch-h: 72px; --ch-max-w: 70%; --ch-r: 16px; --ch-r-wide: 11px; --ch-pad: 8px 14px; }
+.tv .face.live-face > .bar { height: 5px; }
+.tv .live-meta { margin-top: 14px; }
+.tv .live-title { font-size: 28px; line-height: 36px; }
+.tv .live-sub { margin-top: 0; font-size: 28px; line-height: 36px; }
+.tv .live-empty-msg { color: var(--quiet); font-size: 30px; padding-top: 40px; }
+.tv.is-live-browse .live-number { z-index: 6; background: rgba(0, 0, 0, 0.72); }
+.is-live-browse .live-number::before { content: none; }
+
+/* Desktop: heading, wrapping chips, auto-column grid (>= 268px tiles). */
+.desk .desk-live { padding: 42px 48px 80px var(--side); }
+.desk .desk-live .live-heading { font-size: 32px; font-weight: 600; line-height: 1.2; margin-bottom: 18px; }
+.desk .live-chips-wrap { margin-bottom: 24px; }
+.desk .live-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.desk .live-chips + .live-chips { margin-top: 8px; }
+.desk .live-chip { height: 34px; padding: 0 14px; border-radius: 6px; font-size: 15px; line-height: 34px; }
+.desk .live-chip:hover { color: #fff; }
+.desk .live-chip:focus-visible { color: #000 !important; background: transparent; }
+.desk .live-chip:focus-visible::before { content: ""; }
+.desk .live-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(268px, 1fr)); gap: 24px 18px; align-items: start; }
+.desk .live-grid:focus { outline: none; }
+.desk .live-grid .card-box { width: 100%; }
+.desk .live-grid .live-tile { width: 100%; }
+.desk .live-grid .live-face { width: 100%; aspect-ratio: 16 / 9; }
+.desk .live-pad { width: 100%; }
+.desk .live-empty-msg { color: var(--quiet); font-size: 17px; padding-top: 24px; }
+
+/* Phone: heading, two scrollable chip rows, 96px rows with 128x72 live picture. */
+.phone .live-chips-wrap { padding: 8px 0 6px; }
+.phone .live-chips { display: flex; gap: 8px; overflow: auto hidden; scrollbar-width: none; padding: 4px 18px; }
+.phone .live-chip { height: 38px; min-height: 38px; padding: 0 14px; border-radius: 8px; background: transparent; color: var(--quiet); font-size: 15px; line-height: 38px; }
+.phone .live-chip.is-current { color: #fff !important; background: rgba(255, 255, 255, 0.14); }
+.phone .live-chip.is-current::before { content: none; }
+.phone.is-keys .live-chip:focus-visible { color: #000 !important; background: transparent; }
+.phone.is-keys .live-chip:focus-visible::before { content: ""; }
+.phone .channel-item { height: 96px; padding: 0 8px 0 18px; }
+.phone .channel-row { height: 96px; padding: 12px 0; }
+.phone .channel-pic { position: relative; width: 128px; height: 72px; border-radius: 8px; overflow: hidden; flex: none; background: #161616; }
+.phone .channel-pic .live-center { padding: 8px; --ch-h: 40px; --ch-max-w: 70%; --ch-r: 9px; --ch-r-wide: 6px; --ch-pad: 4px 6px; }
+.phone .channel-pic .live-center .ch-logo { font-size: 18px; }
+.phone .channel-pic .live-center .ch-logo-text { font-size: 13px; }
+.phone .channel-info { gap: 4px; }
+.phone .channel-head { display: flex; align-items: baseline; min-width: 0; font-size: 15px; font-weight: 600; line-height: 1.25; }
+.phone .channel-name { min-width: 0; flex: 1; color: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phone .channel-now { font-size: 14px; font-weight: 400; line-height: 1.25; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phone .channel-info .bar { margin-top: 2px; height: 3px; }
+
+/* Live error + "Something is wrong" button. */
+.live-error-box { position: relative; align-self: center; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.live-error-actions { display: flex; justify-content: center; margin-top: 18px; }
+.tv .live-error-actions { margin-top: 28px; }
+
+/* Live TV that was stopped from outside: earbuds pulled out, the top bar of the phone, a call. */
+.live-play { position: absolute; left: 50%; top: 50%; z-index: 2; display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; margin: -44px 0 0 -44px; border: 0; border-radius: 50%; color: #fff; background: none; }
+.live-play .icon { width: 56px; height: 56px; }
+.desk .live-play:hover { background: var(--lift-more); }
+.tv .live-play { width: 128px; height: 128px; margin: -64px 0 0 -64px; color: #000; background: #fff; }
+.tv .live-play .icon { width: 68px; height: 68px; }
+.connect-trouble { display: flex; justify-content: center; margin-top: 14px; }
+.tv .connect-trouble { margin-top: 18px; }
+.btn-trouble.is-sent { color: var(--soft); }
+.phone .player-right .btn { width: 72px; }

@@ -1,0 +1,64 @@
+# Fenced helper for Couch: turns one coded key picture into a small JPEG with ffmpeg.
+# Runs with no network, no credentials and no state folder; started on demand by couch-scenes.socket.
+[Unit]
+Description=Couch scene picture maker
+Requires=couch-scenes.socket
+After=couch-scenes.socket
+
+[Service]
+Type=exec
+ExecStart=/usr/local/bin/couch scenes
+StandardInput=socket
+StandardOutput=journal
+StandardError=journal
+DynamicUser=yes
+UMask=0077
+
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+
+# A film that needs more than this costs one ffmpeg, not the helper.
+MemoryMax=700M
+MemorySwapMax=0
+OOMPolicy=continue
+TasksMax=64
+CPUWeight=10
+Nice=10
+
+# Nobody to talk to: systemd hands it the one socket it answers on, so it never makes any itself.
+PrivateNetwork=yes
+IPAddressDeny=any
+RestrictAddressFamilies=none
+
+ProtectSystem=strict
+ProtectHome=yes
+InaccessiblePaths=-/etc/couch -/var/lib/couch -/srv -/data
+# Nothing to write to, and none of the other programs' sockets in sight.
+InaccessiblePaths=-/tmp -/var/tmp -/dev/shm -/dev/mqueue
+TemporaryFileSystem=/run:ro
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateUsers=yes
+PrivateIPC=yes
+ProtectProc=invisible
+ProcSubset=pid
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RemoveIPC=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM

@@ -1,0 +1,38 @@
+/* The still and its trailer, for every view. Both lie in the same frame behind the same fade, so the
+   trailer has no edges of its own: the still simply starts to move.
+   Each view sets the width of the frame and --fade-from, --fade-mid and --fade-to, measured from the top. */
+.picture { position: absolute; top: 0; right: 0; z-index: 0; aspect-ratio: 16 / 9; overflow: hidden;
+  --edge: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.07) 12%, rgb(0 0 0 / 0.2) 28%, rgb(0 0 0 / 0.42) 41%, rgb(0 0 0 / 0.85) 58%, #000 69%);
+  --edge-shade: linear-gradient(90deg, #000, rgb(0 0 0 / 0.93) 12%, rgb(0 0 0 / 0.8) 28%, rgb(0 0 0 / 0.58) 41%, rgb(0 0 0 / 0.15) 58%, transparent 69%); }
+
+/* The fade, in one place. Plain version first: black laid over the picture. */
+.picture::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 1; pointer-events: none; background: var(--edge-shade), linear-gradient(180deg, transparent var(--fade-from), rgb(0 0 0 / 0.5) var(--fade-mid), #000 var(--fade-to)); }
+/* Better version, where the browser truly supports mask-composite: intersect (not Chromium 56). */
+@supports (mask-composite: intersect) {
+  .picture { --floor: linear-gradient(180deg, #000 var(--fade-from), rgb(0 0 0 / 0.5) var(--fade-mid), transparent var(--fade-to));
+    -webkit-mask: var(--edge), var(--floor); -webkit-mask-composite: source-in; mask: var(--edge), var(--floor); mask-composite: intersect; }
+  .picture::after { content: none; }
+}
+
+.stage-art { position: absolute; left: 0; right: 0; top: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--t-stage) var(--ease); }
+.stage-art.is-on { opacity: 1; }
+/* Only an upright poster to show: its upper part, where the faces are. */
+.stage-art.is-tall { object-position: 50% 28%; }
+
+/* The video is there but unseen until the still over it fades. 135% pushes the black bars of a wide
+   movie, and YouTube's title and logo, outside the frame. */
+.picture-video { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; background: #000; pointer-events: none; }
+.picture-video iframe { position: absolute; left: -17.5%; top: -17.5%; width: 135%; height: 135%; border: 0; }
+.is-trailer .stage-art { opacity: 0; transition-duration: 1200ms; }
+
+/* Words over a moving picture. The fade keeps the picture dark behind them, this helps with the rest. */
+.stage-text .length, .stage-line, .stage-more { text-shadow: 0 1px 14px rgb(0 0 0 / 0.7); }
+
+/* The service pre-bakes the fade into hero-* pictures; keep the CSS fade only while a trailer plays. */
+.picture.is-pre-faded { -webkit-mask: none; mask: none; }
+.picture.is-pre-faded::after { content: none; }
+.is-trailer .picture.is-pre-faded::after { content: ""; }
+@supports (mask-composite: intersect) {
+  .is-trailer .picture.is-pre-faded { -webkit-mask: var(--edge), var(--floor); -webkit-mask-composite: source-in; mask: var(--edge), var(--floor); mask-composite: intersect; }
+  .is-trailer .picture.is-pre-faded::after { content: none; }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "couch-compat",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Chromium 56/63/69/76 compatibility audit and Chromium 56 build step for the Couch web app",
+  "scripts": {
+    "check": "node check.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@fontsource/figtree": "6.0.0",
+    "@mdn/browser-compat-data": "8.1.14",
+    "acorn": "8.19.2",
+    "esbuild": "0.28.2",
+    "postcss": "8.5.35",
+    "postcss-value-parser": "4.2.0",
+    "regexpu-core": "6.6.0"
+  }
+}

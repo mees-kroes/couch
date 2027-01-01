@@ -1,0 +1,73 @@
+/* The loading screen, over whatever it started from. Only transform and opacity move.
+   Every part stands in its final place without animation: that is the picture for reduced motion.
+   The eyes, the ears and the head are moved by js/face.js. */
+.loading { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 9; overflow: hidden; background: #000; --logo-unit: 0.62px; }
+.loading-art { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.loading-art.is-tall { object-position: 50% 28%; }
+/* Cinema lights going down. */
+.loading-dark { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: #000; opacity: 0.92; animation: lights 20s var(--ease); }
+.loading-scene { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.loading-middle { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; animation: arrive var(--t-arrive) var(--ease); }
+/* Darker still behind the words, so no face looks through. */
+.loading-middle::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: radial-gradient(ellipse 46% 62% at 50% 50%, rgb(0 0 0 / 0.72) 40%, transparent); }
+.loading-middle > * { position: relative; }
+.loading-above { display: flex; flex-direction: column; align-items: center; max-width: 90%; }
+.loading .logo { object-position: center; }
+.loading-words { margin-top: 30px; min-height: 5.4em; }
+.loading-wish { font-weight: 600; font-size: 1.6em; line-height: 1.3; }
+.loading-note { color: var(--quiet); margin-top: 0.4em; }
+.loading-buttons { display: flex; justify-content: center; margin-top: 20px; }
+.loading-buttons .btn { margin: 0 6px; }
+.loading-back { position: absolute; left: 20px; top: calc(16px + env(safe-area-inset-top)); width: 44px; height: 44px; }
+.loading.is-none .loading-back { display: none; }
+.is-leaving { pointer-events: none; }
+
+/* 1: the round face, large. */
+.is-wait-1 .avatar { width: 220px; height: 220px; }
+
+/* 2: the head at the bottom edge. The words stand a little higher, so the two never meet. */
+.is-wait-2 .loading-middle { bottom: 24%; }
+.wait-peek { position: absolute; left: 50%; bottom: 0; width: 380px; margin-left: -190px; transform-origin: 50% 100%; animation: peek 900ms var(--ease) 200ms backwards; }
+.wait-peek .animal { display: block; width: 100%; height: auto; transform-origin: 50% 100%; }
+
+/* 3: the round face, small, with popcorn behind it. Between two jumps every piece is out of sight. */
+.wait-corn { position: relative; width: 112px; height: 112px; margin: 60px 0 26px; }
+.wait-corn .avatar { position: relative; width: 100%; height: 100%; }
+.popcorn { position: absolute; left: 38%; top: 30%; width: 24%; height: 24%; animation: hop-1 3.6s linear infinite; }
+.popcorn .icon { display: block; width: 100%; height: 100%; fill: #fff3d6; stroke: none; }
+.popcorn:nth-child(2) { animation-name: hop-2; animation-delay: 900ms; }
+.popcorn:nth-child(3) { animation-name: hop-3; animation-delay: 1900ms; }
+.popcorn:nth-child(4) { animation-name: hop-4; animation-delay: 2700ms; }
+
+/* It takes long, or there is nothing: the head tilts and wonders. */
+.animal-lean { transition: transform 700ms var(--ease); }
+.is-long .animal-lean, .is-none .animal-lean { transform: rotate(-7deg); }
+/* Faces do not move in light mode (Tizen 4). */
+[data-motion="light"] .wait-peek, [data-motion="light"] .popcorn { animation: none; }
+[data-motion="light"] .animal-lean { transition: none; }
+/* js/loading.js holds every part where it was. */
+.is-leaving .loading-dark, .is-leaving .loading-scene * { animation: none; transition: none; }
+
+.tv .loading { --logo-unit: 1px; }
+.tv .loading-words { margin-top: 44px; }
+.tv .loading-wish { font-size: 44px; }
+.tv .loading-note { font-size: 28px; }
+.tv .loading-buttons { margin-top: 32px; }
+.tv .loading-buttons .btn { margin: 0 12px; }
+.tv .loading-back { display: none; }
+.tv .is-wait-1 .avatar { width: 400px; height: 400px; }
+.tv .wait-peek { width: 640px; margin-left: -320px; }
+.tv .wait-corn { width: 200px; height: 200px; margin: 100px 0 48px; }
+.phone .loading { --logo-unit: 0.5px; }
+.phone .loading-words { padding: 0 24px; }
+.phone .is-wait-1 .avatar { width: 190px; height: 190px; }
+.phone .wait-peek { width: 300px; margin-left: -150px; }
+
+@keyframes lights { from { opacity: 0.76; } to { opacity: 0.92; } }
+@keyframes arrive { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+@keyframes peek { from { transform: translate3d(0, 100%, 0); } to { transform: none; } }
+/* Fast up, a moment at the top, and down with more and more speed. In % of the piece itself. */
+@keyframes hop-1 { 0%, 26%, 100% { transform: none; } 5% { transform: translate3d(-45%, -190%, 0) rotate(-30deg); } 9% { transform: translate3d(-75%, -270%, 0) rotate(-55deg); } 13% { transform: translate3d(-100%, -295%, 0) rotate(-80deg); } 17% { transform: translate3d(-115%, -260%, 0) rotate(-105deg); } 21% { transform: translate3d(-120%, -150%, 0) rotate(-130deg); } 25% { transform: translate3d(-110%, 20%, 0) rotate(-150deg); } }
+@keyframes hop-2 { 0%, 28%, 100% { transform: none; } 5% { transform: translate3d(35%, -210%, 0) rotate(30deg); } 10% { transform: translate3d(65%, -320%, 0) rotate(65deg); } 14% { transform: translate3d(85%, -340%, 0) rotate(90deg); } 18% { transform: translate3d(100%, -300%, 0) rotate(115deg); } 23% { transform: translate3d(110%, -150%, 0) rotate(145deg); } 27% { transform: translate3d(105%, 20%, 0) rotate(170deg); } }
+@keyframes hop-3 { 0%, 24%, 100% { transform: none; } 5% { transform: translate3d(-8%, -180%, 0) rotate(20deg); } 8% { transform: translate3d(-14%, -245%, 0) rotate(35deg); } 12% { transform: translate3d(-20%, -272%, 0) rotate(52deg); } 16% { transform: translate3d(-26%, -235%, 0) rotate(70deg); } 20% { transform: translate3d(-30%, -120%, 0) rotate(88deg); } 23% { transform: translate3d(-30%, 20%, 0) rotate(100deg); } }
+@keyframes hop-4 { 0%, 26%, 100% { transform: none; } 5% { transform: translate3d(65%, -165%, 0) rotate(-25deg); } 9% { transform: translate3d(105%, -235%, 0) rotate(-45deg); } 13% { transform: translate3d(130%, -255%, 0) rotate(-65deg); } 17% { transform: translate3d(145%, -220%, 0) rotate(-85deg); } 21% { transform: translate3d(140%, -115%, 0) rotate(-105deg); } 25% { transform: translate3d(115%, 20%, 0) rotate(-120deg); } }

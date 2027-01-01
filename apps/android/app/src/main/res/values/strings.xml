@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Couch</string>
+    <string name="setup_title">Where is Couch?</string>
+    <string name="setup_hint">Enter the address of your Couch server, for example couch.example.org. You only do this once.</string>
+    <string name="setup_placeholder">couch.example.org</string>
+    <string name="setup_connect">Open Couch</string>
+    <string name="setup_cancel">Back</string>
+    <string name="setup_bad_address">That address does not look right. Try something like couch.example.org.</string>
+    <string name="offline_title">Couch cannot be reached</string>
+    <string name="offline_hint">Check that your Couch server is on and connected to the same network.</string>
+    <string name="offline_retry">Try again</string>
+    <string name="offline_change">Change address</string>
+    <string name="update_perm_prompt">Couch keeps itself up to date. Turn that on once.</string>
+    <string name="update_perm_allow">Turn on</string>
+    <string name="update_perm_later">Later</string>
+    <string name="pip_back_10">Back 10 seconds</string>
+    <string name="pip_play">Play</string>
+    <string name="pip_pause">Pause</string>
+    <string name="pip_forward_10">Forward 10 seconds</string>
+    <string name="card_channel">The film that is playing</string>
+    <string name="keep_channel">Downloads</string>
+    <string name="keep_stop">Stop</string>
+    <string name="keep_notif_coming">Downloading…</string>
+    <string name="keep_notif_more">%1$s (+%2$d)</string>
+</resources>

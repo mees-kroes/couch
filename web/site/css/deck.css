@@ -1,0 +1,50 @@
+/* The preview bar, the fake remote and the frame. None of this belongs to the app. */
+body { display: grid; grid-template: 1fr / 1fr; }
+#deck { display: none; }
+#frame { grid-area: 1 / 1; position: relative; min-width: 0; min-height: 0; overflow: hidden; height: 100dvh; }
+#screen { position: absolute; inset: 0; container-type: size; overflow: hidden; background: #000; }
+#screen.is-fixed { inset: auto; left: 50%; top: 50%; }
+#screen.is-away > * { opacity: 0; }
+
+.has-chrome { grid-template: 48px 1fr / 1fr; background: #1b1b1b; }
+.has-chrome #deck { display: contents; }
+.has-chrome #frame { grid-area: 2 / 1; height: auto; }
+.has-chrome.view-tv { grid-template: 48px 1fr / 1fr 196px; }
+.has-chrome.view-tv #frame { margin: 12px 0 12px 12px; }
+.has-chrome.view-phone #frame { margin: 14px; }
+.has-chrome.view-phone #screen { border-radius: 36px; }
+
+.deck-bar { grid-area: 1 / 1 / 2 / -1; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-size: 14px; color: #cfcfcf; overflow: auto hidden; scrollbar-width: none; }
+.deck-bar button { height: 32px; padding: 0 14px; border-radius: 6px; background: #333; color: #fff; white-space: nowrap; }
+.deck-bar button:hover { background: #444; }
+.deck-views { display: flex; gap: 2px; }
+.deck-views button { background: none; }
+.deck-views button[aria-pressed="true"] { background: #fff; color: #000; }
+.deck-views span { align-self: center; padding: 0 6px 0 10px; color: #9a9a9a; white-space: nowrap; }
+.deck-state { margin-left: auto; color: #cfcfcf; white-space: nowrap; }
+.deck-bar button:focus-visible, .remote button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.remote { display: none; }
+.view-tv .remote { grid-area: 2 / 2; align-self: center; justify-self: center; display: block; width: 164px; padding: 22px 12px 26px; border-radius: 40px; background: #0c0c0c; }
+.remote button { display: grid; place-items: center; background: #2b2b2b; color: #fff; font-size: 14px; font-weight: 600; }
+.remote button:hover { background: #3a3a3a; }
+.remote button:active { background: #fff; color: #000; }
+.remote-ring { display: grid; grid-template: repeat(3, 46px) / repeat(3, 46px); gap: 1px; }
+.remote-ring button { border-radius: 12px; }
+.remote-ring [data-key="up"] { grid-area: 1 / 2; }
+.remote-ring [data-key="left"] { grid-area: 2 / 1; }
+.remote-ring [data-key="enter"] { grid-area: 2 / 2; border-radius: 50%; }
+.remote-ring [data-key="right"] { grid-area: 2 / 3; }
+.remote-ring [data-key="down"] { grid-area: 3 / 2; }
+.remote-ring [aria-label]::before { content: ""; width: 10px; height: 10px; border: solid currentColor; border-width: 2px 0 0 2px; transform: rotate(45deg); }
+.remote-ring [data-key="right"]::before { transform: rotate(135deg); }
+.remote-ring [data-key="down"]::before { transform: rotate(225deg); }
+.remote-ring [data-key="left"]::before { transform: rotate(-45deg); }
+.remote-low { display: flex; gap: 8px; margin-top: 24px; }
+.remote-low button { flex: 1; height: 42px; border-radius: 21px; }
+
+@media (max-width: 700px) {
+  .has-chrome.view-tv { grid-template: 48px 1fr 240px / 1fr; }
+  .view-tv .remote { grid-area: 3 / 1; }
+  .has-chrome.view-tv #frame { margin: 8px; }
+}

@@ -1,0 +1,13 @@
+[package]
+name = "key-pictures"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+publish = false
+license = "MIT"
+description = "Read the key-picture index of a Matroska or MP4 film over byte ranges and wrap a single key picture as a tiny Matroska file."
+
+[dependencies]
+
+[lints]
+workspace = true

@@ -1,0 +1,414 @@
+# Recommender v1 configuration.
+# Built into Couch as the default; COUCH_RECOMMENDER=/path overrides any subset of values.
+# Unknown names or impossible values stop startup.
+
+[real_start]
+# Minimum minutes watched to count as a real start (capped by fraction of runtime); guess
+min_minutes = 10
+# Minimum fraction of runtime to count as a real start (for short titles); guess
+min_fraction = 0.40
+
+[completion]
+# Fraction of an episode that counts as completed; guess
+episode_completed_fraction = 0.85
+# Fraction of a movie (>= short_movie_max_minutes) that counts as finished; Netflix Q4 2019 + credits guess
+movie_finished_fraction = 0.90
+# Movies strictly shorter than this many minutes use short_movie_finished_fraction; guess
+short_movie_max_minutes = 60
+# Fraction of a short movie (< 60 min) that counts as finished; guess
+short_movie_finished_fraction = 0.95
+
+[seeds]
+# Days without activity before an unfinished movie is treated as abandoned; guess
+movie_abandon_days = 14
+# Upper progress bound of the lowest movie real-start band; guess
+movie_low_progress_max = 0.25
+# Upper progress bound of the mid movie progress band; Hu, Koren & Volinsky 2008
+movie_mid_progress_max = 0.50
+# Progress at or above which a movie gets full seed weight; Netflix Q4 2019
+movie_high_progress_max = 0.80
+# Movie weight for real start..25% when active (<= 14 days); guess
+movie_weight_low_active = 0.10
+# Movie weight for real start..25% when abandoned (> 14 days); guess
+movie_weight_low_abandoned = 0.0
+# Movie weight for 25%..50% when active (<= 14 days); guess
+movie_weight_mid_active = 0.30
+# Movie weight for 25%..50% when abandoned (> 14 days); guess
+movie_weight_mid_abandoned = 0.0
+# Movie weight for 50%..80% when active (<= 14 days); guess
+movie_weight_high_active = 0.60
+# Movie weight for 50%..80% when abandoned (> 14 days); guess
+movie_weight_high_abandoned = 0.40
+# Movie weight for >= 80% or finished (active or abandoned); Netflix Q4 2019
+movie_weight_full = 1.0
+# Multiplier when a finished movie has a second real start or playCount >= 2; Hu, Koren & Volinsky 2008
+movie_rewatch_multiplier = 1.30
+# Maximum pre-recency movie seed weight after rewatch bonus; guess
+movie_rewatch_cap = 1.30
+
+# Minimum completed episodes for series band 1 (2 episodes); Netflix 2015 hooked-episode study
+series_episodes_band1_min = 2
+# Minimum completed episodes for series band 2 (3-4 episodes); Netflix 2015 hooked-episode study
+series_episodes_band2_min = 3
+# Minimum completed episodes for series band 3 (5-8 episodes); Netflix 2015 hooked-episode study
+series_episodes_band3_min = 5
+# Minimum completed episodes for series band 4 (9+ or full season); Netflix 2015 hooked-episode study
+series_episodes_band4_min = 9
+# Series weight for 0-1 completed episodes (pilot only); Netflix 2015 hooked-episode study
+series_weight_pilot = 0.0
+# Series weight for 2 completed episodes; guess
+series_weight_band1 = 0.20
+# Series weight for 3-4 completed episodes; guess
+series_weight_band2 = 0.50
+# Series weight for 5-8 completed episodes; guess
+series_weight_band3 = 0.75
+# Series weight for 9+ completed episodes or a completed full season; guess
+series_weight_band4 = 0.90
+# Series weight when a second season has a real start; guess
+series_weight_second_season = 1.0
+# Minimum completed episodes on each binge day inside the binge window; guess
+series_binge_min_episodes = 2
+# Minimum distinct calendar days inside the binge window for the binge bonus; guess
+series_binge_min_days = 2
+# Rolling window in days for the series binge bonus; guess
+series_binge_window_days = 7
+# Multiplicative binge bonus for series; guess
+series_binge_multiplier = 1.15
+# Maximum pre-recency series seed weight after binge bonus; guess
+series_binge_cap = 1.15
+# Days without episode activity before a series with < 3 completed episodes is abandoned; guess
+series_abandon_days = 60
+# Maximum completed episodes that drop to 0 when abandoned; guess
+series_abandon_max_episodes = 2
+
+# Half-life in days for multiplicative recency decay 0.5^(days / half_life); Netflix help center / guess
+recency_half_life_days = 120.0
+# Minimum final seed weight after recency decay for finished movies and strong series; guess
+recency_floor_weight = 0.25
+# Minimum series table weight to qualify for the recency weight floor; guess
+recency_floor_series_min_table_weight = 0.75
+# Open: standalone seed weight for an unwatched saved title (0.0 disables); guess
+saved_seed_weight = 0.0
+# Days over which saved_seed_weight decays linearly to 0; guess
+saved_seed_decay_days = 60.0
+# Minimum final weight for a title to qualify as an active seed; guess
+min_weight = 0.20
+# Maximum number of top seeds kept per profile; guess
+max_seeds = 15
+
+[candidates]
+# Minimum seed weight to also fetch TMDB /recommendations page 2; guess
+seed_page2_min_weight = 0.75
+# Fall back to TMDB /similar when /recommendations returns fewer than this many items; guess
+similar_fallback_threshold = 10
+# Support multiplier for candidates fetched from TMDB /similar fallback; guess
+similar_fallback_multiplier = 0.50
+# Minimum seed weight to allow the next unwatched film in a seed's TMDB collection; guess
+collection_next_min_seed_weight = 0.60
+# Maximum top candidates to fetch full TMDB details for after first-pass scoring; guess
+details_fetch_limit = 150
+# Maximum detail fetch slots reserved for popular and filler pools; guess
+details_fetch_pool_reserve_max = 75
+# Minimum TMDB list/detail cache lifetime in days (TMDB allows up to 6 months); TMDB terms
+tmdb_cache_min_days = 7
+# Maximum TMDB list/detail cache lifetime in days (TMDB allows up to 6 months); TMDB terms
+tmdb_cache_max_days = 30
+# Client-side TMDB request rate budget per second; TMDB docs/staff (~40-50 rps)
+tmdb_max_requests_per_second = 30
+# Number of top profile genres used when fetching TMDB Discover fillers; owner rule / guess
+discover_filler_top_genres = 3
+# Minimum votes for those fillers. They come best rated first, and a perfect 10 from twenty voters says nothing; guess
+discover_filler_min_votes = 1500
+
+[scoring]
+# Weight of seed support S in v1 score (section 10 redistributes M); guess
+weight_support = 0.55
+# Weight of Bayesian quality Q in v1 score (section 10); guess
+weight_quality = 0.30
+# Weight of release freshness F in v1 score; guess
+weight_freshness = 0.10
+# Weight of popularity percentile P in v1 score; Netflix/Kellogg 2025
+weight_popularity = 0.05
+
+# Last 1-based rank in band 1; guess
+rank_band1_max = 5
+# Last 1-based rank in band 2; guess
+rank_band2_max = 10
+# Last 1-based rank in band 3; guess
+rank_band3_max = 20
+# Last 1-based rank in band 4; guess
+rank_band4_max = 40
+# Rank factor for ranks 1..=5; guess
+rank_factor_1_to_5 = 1.0
+# Rank factor for ranks 6..=10; guess
+rank_factor_6_to_10 = 0.80
+# Rank factor for ranks 11..=20; guess
+rank_factor_11_to_20 = 0.60
+# Rank factor for ranks 21..=40; guess
+rank_factor_21_to_40 = 0.40
+
+# Extra support multiplier per distinct seed beyond the first; guess
+overlap_bonus_per_extra_seed = 0.25
+# Maximum overlap multiplier; guess
+overlap_bonus_cap = 1.75
+# Saturation denominator k in S = support / (support + k); guess
+support_saturation_k = 0.50
+
+# Bayesian prior vote count m for movies; guess
+quality_m_movie = 250.0
+# Bayesian prior vote count m for series; guess
+quality_m_series = 150.0
+# Fallback mean TMDB vote_average C when cache has no rated titles; guess
+quality_default_c = 6.6
+# Bayesian weighted rating WR mapped to Q = 0.0; guess
+quality_wr_min = 5.5
+# Bayesian weighted rating WR span mapped to Q = 1.0 (wr_min + wr_span = 8.0); guess
+quality_wr_span = 2.5
+
+# Months since release for full freshness F; guess
+freshness_recent_months = 12
+# Months since release for half freshness F; guess
+freshness_mid_months = 36
+# Freshness F within freshness_recent_months; guess
+freshness_recent_score = 1.0
+# Freshness F between recent and mid months; guess
+freshness_mid_score = 0.50
+
+# Daily jitter amplitude in score * (1 + amplitude * noise) with noise in [-1, 1]; owner rule / guess
+jitter_amplitude = 0.05
+
+[availability]
+# Open: "hide" excludes cinema-only movies from all rows, or a multiplier like 0.5; owner / guess
+cinema_only = "hide"
+# Months after movie release when a movie without home release dates counts as out at home; guess
+home_release_fallback_months = 12
+# Days after movie release during which the theatrical window multiplier applies; guess
+theatrical_window_days = 60
+# Score multiplier for movies released less than theatrical_window_days ago; guess
+theatrical_window_multiplier = 0.50
+# Soft score multiplier when no country flatrate/free/ads provider is listed; guess
+no_country_provider_multiplier = 0.80
+# Days to hide a title from home/hero after 1 failed play; guess
+failed_play_one_hide_days = 30
+# Score multiplier after the 1-failed-play hide window ends; guess
+failed_play_one_after_multiplier = 0.60
+# Days to hide a title from home/hero after 2 or more failed plays; guess
+failed_play_two_hide_days = 180
+
+[filters]
+# Minimum TMDB vote_count for movies in personal rows; guess
+min_vote_count_movie = 20
+# Minimum TMDB vote_count for series in personal rows; guess
+min_vote_count_series = 10
+
+[rows]
+# Maximum titles from the same TMDB collection in a single row; guess
+max_per_collection_per_row = 1
+# Maximum titles from the same TMDB collection across the entire page; guess
+max_per_collection_per_page = 2
+# Maximum titles by the same director (or series creator) in the first director_cap_slots of a row; guess
+max_per_director_in_first_slots = 1
+# Leading slots in a row where max_per_director_in_first_slots applies; guess
+director_cap_slots = 6
+# Maximum share of a multi-seed row from one top seed; guess
+max_seed_share = 0.40
+# Minimum active seeds required before enforcing max_seed_share; owner rule
+seed_share_cap_min_active_seeds = 4
+# Minimum qualifying titles required for a personal row to appear; guess
+row_gate_min_titles = 8
+# Minimum final score for a personal row candidate (Discover fillers skip this gate); guess
+row_gate_min_score = 0.35
+
+# Open: active seed count at or below which "for you" interleaves personal and general pool; guess
+few_seeds_max = 3
+# Open: personal share in "for you" when 1..=few_seeds_max seeds exist; guess
+few_seeds_personal_share = 0.50
+
+# Maximum titles in "Voor jou"; guess
+for_you_size = 20
+# Maximum number of "Omdat je [titel] keek" rows; guess
+because_max_rows = 3
+# Minimum counting titles required before a second "Omdat je [titel] keek" row appears; guess
+because_second_row_min_seeds = 4
+# Minimum counting titles required before a third "Omdat je [titel] keek" row appears; guess
+because_third_row_min_seeds = 8
+# Maximum number of rows shown on home after Continue watching; guess
+max_rows_after_continue = 18
+# Minimum seed weight to create a "Because you watched" row; guess
+because_min_seed_weight = 0.50
+# Maximum days since last watch for a "Because you watched" seed; guess
+because_max_age_days = 60
+# Maximum titles in a "Because you watched" row; guess
+because_size = 15
+# Maximum titles in "Een film voor vanavond"; guess
+film_tonight_size = 15
+# Maximum movie runtime in minutes for "Een film voor vanavond"; guess
+film_tonight_max_minutes = 120
+# Minimum Bayesian weighted rating WR for "Een film voor vanavond"; guess
+film_tonight_min_wr = 6.8
+# Maximum titles in "Een serie om in te duiken"; guess
+series_to_start_size = 15
+# Maximum season count for the short-series boost; guess
+short_series_max_seasons = 3
+# Open: score multiplier for series with at most short_series_max_seasons seasons; guess
+short_series_boost = 1.10
+# Maximum titles in "Populair in Nederland"; guess
+popular_size = 15
+# Maximum titles returned by Pick for me; guess
+picks_size = 40
+# Minimum Bayesian WR for cold-start (0 seeds) hero from popular pool; guess
+cold_start_hero_min_wr = 7.0
+
+[continue_watching]
+# Maximum items in Continue watching; guess
+max_items = 10
+# Idle days before a movie moves from Continue watching to Begonnen; owner rule
+movie_idle_days = 30
+# Idle days before a series moves from Continue watching to Begonnen; owner rule
+series_idle_days = 60
+# Recency weight in Continue watching ordering; Netflix "To Be Continued" / guess
+order_weight_recency = 0.60
+# Recency half-life in days for Continue watching ordering; guess
+order_recency_half_life_days = 3.0
+# Progress sweet-spot weight in Continue watching ordering; guess
+order_weight_sweet_spot = 0.30
+# Lower progress bound of the movie sweet spot in Continue watching; guess
+order_sweet_spot_min = 0.20
+# Upper progress bound of the movie sweet spot in Continue watching; guess
+order_sweet_spot_max = 0.85
+# Sweet-spot value for movies outside the 20%-85% band; guess
+order_sweet_spot_other = 0.50
+# Binge weight in Continue watching ordering; guess
+order_weight_binge = 0.10
+# Minimum distinct watch days inside order_binge_window_days for the Continue watching binge boost; guess
+order_binge_min_days = 2
+# Rolling window in days for the Continue watching binge boost; guess
+order_binge_window_days = 7
+
+[hero]
+# Maximum days since last touch for the top Continue watching item to take the hero; guess
+continue_max_days = 2
+# Minimum progress fraction for an in-progress movie/episode to take the hero; guess
+continue_min_progress = 0.15
+# Minimum Bayesian WR for a "Voor jou" pick to take the hero; guess
+pick_min_wr = 6.8
+# Days before the same pick title may be the hero again; guess
+repeat_cooldown_days = 7
+
+[logging]
+# Days to retain shown impressions and hero/play logs in keep.db; guess
+shown_retention_days = 90
+# Days to retain failed-play records in keep.db before pruning; guess
+failed_play_retention_days = 365
+# Maximum rejected candidates kept per row in /api/why; guess
+why_rejected_max = 25
+
+[shelves]
+# Maximum titles shown per shelf row on home; guess
+size = 15
+# TMDB Discover pages fetched per list for each shelf; guess
+discover_pages = 2
+# Maximum uncached candidates per shelf to fetch full TMDB details for; guess
+details_per_shelf = 25
+# Weight of Bayesian quality Q in shelf ordering; guess
+weight_quality = 0.45
+# Weight of popularity percentile P in shelf ordering; guess
+weight_popularity = 0.25
+# Weight of seed similarity support S in shelf ordering; guess
+weight_support = 0.30
+# Daily shuffle amplitude for shelves (stronger than personal rows so tomorrow looks different); guess
+jitter_amplitude = 0.25
+# Number of liked genre shelves per profile; guess
+liked_genre_count = 2
+# Number of untried genre shelves per profile to probe taste; guess
+untried_genre_count = 2
+# Days before untried genre shelves rotate to another pair; guess
+untried_genre_rotate_days = 3
+# Lookback days for movies in "new_at_home"; guess
+new_movie_days = 150
+# Minimum TMDB votes for movies in "new_at_home"; guess
+new_movie_min_votes = 30
+# Lookback days for series in "new_at_home"; guess
+new_series_days = 90
+# Minimum TMDB votes for series in "new_at_home"; guess
+new_series_min_votes = 10
+# Minimum TMDB votes for movies in genre shelves; guess
+genre_movie_min_votes = 1500
+# Minimum TMDB vote average for movies in genre shelves; guess
+genre_movie_min_average = 6.8
+# Minimum TMDB votes for series in genre shelves; guess
+genre_series_min_votes = 300
+# Minimum TMDB vote average for series in genre shelves; guess
+genre_series_min_average = 7.0
+# Minimum TMDB votes for documentary, reality, and kids series in genre shelves; guess
+genre_niche_series_min_votes = 150
+# Minimum TMDB votes for movies in "from_country"; guess
+country_movie_min_votes = 60
+# Minimum TMDB votes for series in "from_country"; guess
+country_series_min_votes = 8
+# Minimum runtime in minutes for "short_films"; guess
+short_films_min_minutes = 60
+# Maximum runtime in minutes for "short_films"; guess
+short_films_max_minutes = 95
+# Minimum TMDB votes for "short_films"; guess
+short_films_min_votes = 1500
+# Minimum TMDB vote average for "short_films"; guess
+short_films_min_average = 6.8
+# Minimum TMDB votes for "short_series" (mini series); guess
+short_series_min_votes = 300
+# Minimum TMDB votes for movies in "true_story"; guess
+true_story_movie_min_votes = 1500
+# Minimum TMDB vote average for movies in "true_story"; guess
+true_story_movie_min_average = 6.8
+# Minimum TMDB votes for series in "true_story"; guess
+true_story_series_min_votes = 200
+# Minimum age in years for movies in "classics"; guess
+classics_min_age_years = 20
+# Minimum TMDB votes for movies in "classics"; guess
+classics_min_votes = 8000
+# Minimum TMDB vote average for movies in "classics"; guess
+classics_min_average = 7.6
+
+[asking]
+# Number of titles in "which_liked"; guess
+size = 15
+# Minimum qualifying titles required for "which_liked" to appear; guess
+min_titles = 6
+# Below this many counting titles, "which_liked" sits right after "for_you"; guess
+early_max_seeds = 5
+# Number of known titles at which "which_liked" disappears; guess
+max_known_titles = 20
+# Number of titles from country C (in its own language) in "which_liked"; guess
+country_count = 3
+# TMDB Discover pages fetched for global most-voted movies and series; guess
+discover_pages = 3
+# TMDB Discover pages fetched for country C most-voted movies and series; guess
+country_discover_pages = 2
+# Maximum uncached candidates for "which_liked" to fetch details for; guess
+details_limit = 50
+# Maximum titles with the same main genre in "which_liked"; guess
+max_per_main_genre = 2
+# Maximum titles from the same ten-year decade in "which_liked"; guess
+max_per_decade = 2
+# Maximum titles from the same TMDB collection in "which_liked"; guess
+max_per_collection = 1
+# Maximum titles by the same director or creator in "which_liked"; guess
+max_per_director = 1
+# Distinct days a title may be shown in "which_liked" without a tick before cooling down; guess
+title_shown_max_days = 3
+# Days a title stays out of "which_liked" after being shown without a tick; guess
+title_cooldown_days = 60
+# Distinct days "which_liked" may be shown without any tick before hiding; guess
+row_shown_max_days = 14
+# Days "which_liked" stays hidden after row_shown_max_days without any tick; guess
+row_cooldown_days = 90
+
+[chart]
+# Minimum titles required for the "top10" chart row to appear; guess
+min_titles = 8
+# Top N titles from TMDB trending/week that receive the "week" chart badge; guess
+week_badge_limit = 20
+# Days old the held chart week must be before fetching a new week; guess
+refresh_after_days = 8
+# Years window for preferring recent releases or new seasons when matching chart titles; guess
+recent_years = 3

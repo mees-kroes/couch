@@ -1,0 +1,13 @@
+msrv = "1.100.1"
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-print-in-tests = true
+min-ident-chars-threshold = 2
+doc-valid-idents = ["AIOStreams", "IMDb", "SQLite", "YouTube", ".."]
+allowed-idents-below-min-chars = ["Io", "of", "q", "TV", "tv", "id", "to", "at", "by", "ok", "ms", "i", "j"]
+type-complexity-threshold = 120
+disallowed-methods = [
+    { path = "core::result::Result::unwrap_or_default", reason = "Do not silently swallow errors; propagate with `?` or handle explicitly." },
+]

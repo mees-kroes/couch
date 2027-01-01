@@ -1,0 +1,169 @@
+services:
+  # Holds the network and the open ports, and does nothing else. `web` and `service` share it, so
+  # either of them can stop, crash or be updated without cutting off the other.
+  net:
+    image: registry.k8s.io/pause:3.10.1@sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 16m
+    pids_limit: 16
+    # IPv4 only: Docker gives all visitors over IPv6 one address, and then they share one limit. See docs/install.md.
+    ports:
+      - "${COUCH_BIND:-0.0.0.0}:${COUCH_HTTP_PORT:-80}:80"
+      - "${COUCH_BIND:-0.0.0.0}:${COUCH_HTTPS_PORT:-443}:443"
+      - "${COUCH_BIND:-0.0.0.0}:${COUCH_HTTPS_PORT:-443}:443/udp"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Caddy: the page, the certificate and the security headers.
+  web:
+    image: ghcr.io/${COUCH_IMAGES_OF:-mees-kroes}/couch-web:${COUCH_TAG:-latest}
+    pull_policy: missing
+    build:
+      context: .
+      target: web
+    depends_on:
+      net:
+        condition: service_started
+        restart: true
+    network_mode: "service:net"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=1m,noexec,nosuid,nodev
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 256
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    environment:
+      COUCH_ADDRESS: ${COUCH_ADDRESS:?Set COUCH_ADDRESS in .env}
+      COUCH_HTTP_PORT: ${COUCH_HTTP_PORT:-80}
+      COUCH_HTTPS_PORT: ${COUCH_HTTPS_PORT:-443}
+      COUCH_BEHIND_PROXY: ${COUCH_BEHIND_PROXY:-}
+      COUCH_HOSTS: ${COUCH_HOSTS:-}
+      COUCH_STREAM_HOSTS: ${COUCH_STREAM_HOSTS:-}
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+
+  # Couch itself. Only reachable through `web`.
+  service:
+    image: ghcr.io/${COUCH_IMAGES_OF:-mees-kroes}/couch:${COUCH_TAG:-latest}
+    pull_policy: missing
+    build:
+      context: .
+      target: service
+    depends_on:
+      net:
+        condition: service_started
+        restart: true
+    network_mode: "service:net"
+    restart: unless-stopped
+    stop_grace_period: 20s
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_reservation: 384m
+    mem_limit: 512m
+    pids_limit: 512
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    # Every setting of service/README.md may stand in .env, also those that are not named below.
+    env_file:
+      # Optional: a TMDB token of Couch's own. Without it Couch uses the key in your AIOStreams configuration.
+      - path: ./secrets/metadata.env
+        required: false
+      - .env
+    environment:
+      # These five belong to the container: a value for them in .env does nothing.
+      COUCH_HOUSEHOLDS: /run/secrets/households.json
+      COUCH_STATE_DIR: /var/lib/couch
+      COUCH_SITE_DIR: /srv/health
+      COUCH_LISTEN: 127.0.0.1:4185
+      COUCH_CLIENT_IP_HEADER: x-real-ip
+      # The rest comes from .env.
+      COUCH_ADDRESS: ${COUCH_ADDRESS:?Set COUCH_ADDRESS in .env}
+      COUCH_HTTP_PORT: ${COUCH_HTTP_PORT:-80}
+      COUCH_HTTPS_PORT: ${COUCH_HTTPS_PORT:-443}
+      COUCH_AIO_URL: ${COUCH_AIO_URL:-http://host.docker.internal:3000/jellyfin}
+      COUCH_COUNTRY: ${COUCH_COUNTRY:-US}
+      COUCH_LANGUAGE: ${COUCH_LANGUAGE:-en}
+      COUCH_IMAGE_CACHE_MB: ${COUCH_IMAGE_CACHE_MB:-1024}
+      COUCH_HOSTS: ${COUCH_HOSTS:-}
+      COUCH_CORS_ORIGINS: ${COUCH_CORS_ORIGINS:-}
+      COUCH_LOGO_HOSTS: ${COUCH_LOGO_HOSTS:-}
+      COUCH_GUIDE_CLOCK: ${COUCH_GUIDE_CLOCK:-utc}
+      COUCH_TV_GUIDES: ${COUCH_TV_GUIDES:-}
+      COUCH_STREAM_HOSTS: ${COUCH_STREAM_HOSTS:-}
+      COUCH_DIARY: ${COUCH_DIARY:-on}
+      COUCH_LOOK_AHEAD: ${COUCH_LOOK_AHEAD:-on}
+      COUCH_LOOK_AHEAD_HOURS: ${COUCH_LOOK_AHEAD_HOURS:-22}
+      COUCH_LOOK_AHEAD_PER_DAY: ${COUCH_LOOK_AHEAD_PER_DAY:-40}
+      COUCH_ZONE: ${COUCH_ZONE:-}
+      # Which optional containers run. With `pictures` among them, Couch asks there for small pictures.
+      COMPOSE_PROFILES: ${COMPOSE_PROFILES:-}
+    secrets:
+      - source: households
+        target: /run/secrets/households.json
+    volumes:
+      - couch-state:/var/lib/couch
+      - pictures-socket:/run/couch-pictures:ro
+
+  # Optional (COMPOSE_PROFILES=pictures in .env): small pictures of the film while somebody skips through it.
+  # `service` hands it one coded picture at a time over a socket, and ffmpeg makes a small JPEG of it. What comes from
+  # films of strangers is only opened here, where there is no network, no secret, and only the socket's folder to write to.
+  pictures:
+    profiles:
+      - pictures
+    # Nobody publishes this image: it has ffmpeg in it, so Docker builds it on this machine.
+    image: couch-pictures:local
+    pull_policy: build
+    build:
+      context: .
+      target: pictures
+    network_mode: none
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 700m
+    memswap_limit: 700m
+    pids_limit: 64
+    # The films, the page and everything else on this machine go first.
+    cpu_shares: 128
+    volumes:
+      - pictures-socket:/run/couch-pictures
+
+secrets:
+  households:
+    file: ./secrets/households.json
+
+volumes:
+  couch-state:
+  # Holds one socket and never a file: 1 MB of memory, only for the user the containers run as, and nothing in it can run.
+  pictures-socket:
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=1m,nr_inodes=16,uid=1000,gid=1000,mode=0700,noexec,nosuid,nodev"
+  caddy-data:
+  caddy-config:

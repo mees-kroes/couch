@@ -1,0 +1,303 @@
+/* Shared by every view. Black, white and grey only. The artwork brings the colour. */
+@font-face { font-family: Figtree; src: url(../assets/fonts/figtree-latin-ext.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0100-02FF, U+1E00-1EFF, U+20A0-20CF; }
+@font-face { font-family: Figtree; src: url(../assets/fonts/figtree-latin.woff2) format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+2122, U+2212; }
+
+:root {
+  --text: #fff; --soft: #d2d2d2; --quiet: #a3a3a3; --lift: rgb(255 255 255 / 0.15); --lift-more: rgb(255 255 255 / 0.26);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --t-press: 120ms; --t-leave: 150ms; --t-fade: 160ms; --t-move: 240ms; --t-arrive: 260ms; --t-dialog: 280ms; --t-stage: 420ms;
+}
+[data-motion="light"] { --t-press: 0ms; --t-leave: 120ms; --t-fade: 140ms; --t-move: 0ms; --t-arrive: 160ms; --t-dialog: 160ms; --t-stage: 240ms; }
+[data-motion="none"] { --t-press: 0ms; --t-leave: 0ms; --t-fade: 0ms; --t-move: 0ms; --t-arrive: 0ms; --t-dialog: 0ms; --t-stage: 0ms; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--text); font-family: Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; color-scheme: dark; }
+h1, h2, h3, p { margin: 0; font-weight: inherit; font-size: inherit; }
+button, input, select { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; border-radius: 0; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; text-align: left; }
+button:focus, input:focus, select:focus { outline: none; }
+img { display: block; border: 0; -webkit-user-drag: none; user-select: none; }
+[hidden] { display: none !important; }
+
+.icon { width: 1.4em; height: 1.4em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.icon-solid, .icon-fill { fill: currentColor; }
+@keyframes voice-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.voice-btn.is-listening .icon { animation: voice-pulse 1.4s var(--ease) infinite; }
+[data-motion="light"] .voice-btn.is-listening .icon, [data-motion="none"] .voice-btn.is-listening .icon { animation: none; }
+@media (prefers-reduced-motion: reduce) { .voice-btn.is-listening .icon { animation: none; } }
+.avatar { border-radius: 50%; flex: none; }
+/* A drawn face, in the place of the picture. */
+span.avatar { display: block; overflow: hidden; }
+.avatar .animal { display: block; width: 100%; height: 100%; }
+
+/* The words of the menu come in one after the other (--wait, from rail.js). By style alone: when a script moved
+   what a style moves as well, Firefox now and then left one word hanging over the page. */
+.rail-word { opacity: 0; transition: opacity var(--t-fade) var(--ease), transform var(--t-fade) var(--ease); }
+[data-motion="full"] .rail-word { transform: translate3d(-8px, 0, 0); }
+.rail.is-open .rail-word, .desk .rail:hover .rail-word, .desk .rail:focus-within .rail-word { opacity: 1; transform: none; transition-duration: var(--t-arrive); transition-delay: var(--wait, 0ms); }
+
+/* Selected is filled: white with black words, and nothing around it. On the TV and in lists that is .is-focus,
+   with a mouse and keyboard the browser's own focus. The fill lies on its own layer and only its opacity or transform moves.
+   Black words must win from every other colour a button can have, or they would be white on white. */
+.btn, .person, .rail-item, .setting, .tab, .choice, .chip, .player-bar .round { position: relative; z-index: 0; }
+.btn, .person, .rail-item, .setting, .tab, .choice, .chip, .round, .channel-row, .me-face, .face-tile, .face-swatch { transition: transform var(--t-press) var(--ease); }
+.tv .is-focus:not(.card), .desk .is-focus:not(.card), .phone .is-focus:not(.card) { color: #000 !important; }
+.is-focus:not(.card)::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: -1; border-radius: inherit; background: #fff; animation: fill var(--t-fade) var(--ease); }
+.me-face.is-focus::before, .face-tile.is-focus::before, .face-swatch.is-focus::before { content: none; }
+.me-face.is-focus .avatar, .face-tile.is-focus .avatar, .face-swatch.is-focus { box-shadow: 0 0 0 var(--white-edge) #fff; }
+.desk :is(.me-face, .face-tile):focus-visible .avatar, .phone.is-keys :is(.me-face, .face-tile):focus-visible .avatar, .desk .face-swatch:focus-visible, .phone.is-keys .face-swatch:focus-visible { box-shadow: 0 0 0 var(--white-edge) #fff; }
+.is-focus .setting-value, .is-focus.choice span, .is-focus.choice small { color: #000 !important; }
+.chip.is-current { color: #000 !important; }
+.chip.is-current::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: -1; border-radius: inherit; background: #fff; animation: fill var(--t-fade) var(--ease); }
+.desk :is(.btn, .person, .rail-item, .setting, .tab, .choice, .chip):focus-visible, .phone.is-keys :is(.btn, .person, .rail-item, .setting, .tab, .choice, .chip):focus-visible { color: #000 !important; }
+.desk :is(.btn, .person, .rail-item, .setting, .tab, .choice, .chip):focus-visible::before, .phone.is-keys :is(.btn, .person, .rail-item, .setting, .tab, .choice, .chip):focus-visible::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #fff; animation: fill var(--t-fade) var(--ease); }
+.desk :is(.setting, .choice):focus-visible :is(span, small), .phone.is-keys :is(.setting, .choice):focus-visible :is(span, small) { color: #000 !important; }
+.desk .round:focus-visible, .phone.is-keys .round:focus-visible { background: #fff; color: #000; }
+@keyframes fill { from { opacity: 0.35; } }
+
+/* Gliding fill (full motion only): hides CSS ::before while the moving layer glides straight to the target. */
+.is-gliding { z-index: 2 !important; }
+.is-gliding::before { content: none !important; }
+.has-landed::before { animation: none !important; }
+/* Faces stay in sight: the fill passes beneath them. */
+.person { z-index: 1; }
+.person.is-gliding { z-index: 0 !important; }
+.is-gliding-soft { z-index: 2 !important; background: transparent !important; }
+.glide-fill { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: -1; border-radius: inherit; background: #fff; pointer-events: none; transform-origin: 0 0; }
+.glide-fill.is-soft { background: var(--lift); }
+
+/* A press sinks a little for at least 120 ms. Light mode uses a short fade only; reduced motion uses none. */
+.card .face { transition: transform var(--t-press) var(--ease); }
+.card.is-pressed .face { transform: scale(0.975); }
+.is-pressed:not(.card) { transform: scale(0.98); }
+.setting.is-pressed, .choice.is-pressed, .channel-row.is-pressed { transform: scale(0.99); }
+[data-motion="light"] .card.is-pressed .face, [data-motion="light"] .is-pressed:not(.card) { transform: none; opacity: 0.78; }
+[data-motion="none"] .card.is-pressed .face, [data-motion="none"] .is-pressed:not(.card) { transform: none; }
+
+/* Pages rise 8px and fade in (full) or fade softly (light). Leaving layers never block input. */
+.is-entering { animation: page-rise var(--t-arrive) var(--ease); }
+[data-motion="light"] .is-entering { animation: page-fade var(--t-fade) var(--ease); }
+.page-leaving { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 12; pointer-events: none; }
+.is-leaving { pointer-events: none; }
+@keyframes page-rise { from { opacity: 0; transform: translate3d(0, 8px, 0); } to { opacity: 1; transform: none; } }
+@keyframes page-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* A picture cannot be filled. It gets one white edge, straight against it: --white-edge outside and 1px over the picture,
+   so no dark line shows between the two. */
+.tv .card.is-focus .face { box-shadow: 0 0 0 var(--white-edge) #fff; }
+.tv .card.is-focus .face::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #fff; }
+.desk :is(.card, .episode):focus-visible .face, .phone.is-keys :is(.card, .episode):focus-visible .face { box-shadow: 0 0 0 var(--white-edge) #fff; }
+.desk :is(.card, .episode):focus-visible .face::after, .phone.is-keys :is(.card, .episode):focus-visible .face::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px #fff; }
+
+/* The main page while another layer lies over it. */
+.below { position: absolute; inset: 0; opacity: 0.32; transition: opacity var(--t-arrive) var(--ease); }
+.below::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 12%, #000 40%); }
+
+/* A logo is as wide as its shape asks for. The unit changes per view. */
+.logo { width: calc(var(--logo-w) * var(--logo-unit, 1px)); max-width: 100%; aspect-ratio: var(--logo-ratio); object-fit: contain; object-position: left bottom; }
+
+.face { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--round); overflow: hidden; background: #161616; }
+.face .art { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--t-fade) var(--ease); }
+.face .art.is-loaded { opacity: 1; }
+.face .logo { opacity: 0; transition: opacity var(--t-fade) var(--ease); }
+.face .logo.is-loaded { opacity: 1; }
+.composed { container-type: inline-size; --logo-unit: 1cqw; }
+.face-shade { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(20deg, rgb(0 0 0 / 0.88) 8%, rgb(0 0 0 / 0.5) 38%, transparent 68%); }
+/* An upright poster in a wide card: upper part of the poster, dark at the bottom, name in letters. */
+.face.is-poster .art { object-position: 50% 25%; }
+.face.is-poster .face-shade { background: linear-gradient(0deg, rgba(0, 0, 0, 0.92) 6%, rgba(0, 0, 0, 0.52) 44%, transparent 78%); }
+.composed .logo { position: absolute; left: 6cqw; bottom: 6cqw; }
+.composed .logo-text { position: absolute; left: 6%; right: 8%; bottom: 6%; font-size: 9cqw; line-height: 1.1; font-weight: 700; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; word-wrap: break-word; }
+.composed .logo-text.is-long { font-size: 7.5cqw; }
+.composed .logo-text.is-longer { font-size: 6.4cqw; }
+.composed.has-bar .logo { bottom: 9cqw; }
+.composed.has-bar .logo-text { bottom: 11%; }
+.face.is-missing { background: #1c1c1c; }
+
+.bar { display: block; height: 4px; background: rgb(255 255 255 / 0.32); overflow: hidden; border-radius: 2px; }
+.bar i { display: block; height: 100%; background: #fff; transform-origin: left; }
+.face > .bar { position: absolute; left: 6%; right: 6%; bottom: 5%; }
+
+.genre .art.is-loaded { opacity: 0.75; }
+.genre-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.1) 75%); }
+.genre-name { position: absolute; left: 6%; right: 6%; bottom: 8%; font-weight: 600; font-size: 1.15em; }
+
+/* Live TV channel logos. Rounded app-icon corners (~22% of side), light tile for dark logos, a cut-out one as it is. */
+.ch-logo { display: inline-flex; align-items: center; gap: 0.32em; font-weight: 700; letter-spacing: -0.02em; line-height: 1; color: #fff; flex: none; white-space: nowrap; }
+.ch-logo-pic { display: inline-flex; align-items: center; justify-content: center; height: var(--ch-h, 62px); max-width: var(--ch-max-w, 70%); border-radius: var(--ch-r, 14px); overflow: hidden; flex: none; }
+.ch-logo-pic.is-light { background: #dedede; padding: var(--ch-pad, 6px 10px); }
+.ch-img { display: block; height: 100%; width: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--ch-r, 14px); opacity: 0; transition: opacity var(--t-fade) var(--ease); }
+.ch-logo-pic.is-light .ch-img { border-radius: 0; }
+.ch-logo-pic.is-wide { width: var(--ch-max-w, 70%); height: auto; max-height: var(--ch-h, 62px); border-radius: var(--ch-r-wide, var(--ch-r, 14px)); }
+.ch-logo-pic.is-wide .ch-img { width: 100%; height: auto; max-height: var(--ch-h, 62px); border-radius: var(--ch-r-wide, var(--ch-r, 14px)); }
+.ch-logo-pic.is-wide.is-light .ch-img { border-radius: 0; }
+.ch-logo-pic.is-free, .ch-logo-pic.is-free .ch-img { border-radius: 0; }
+.ch-img.is-loaded { opacity: 1; }
+.ch-logo-text { white-space: normal; text-align: center; line-height: 1.15; padding: 0 10%; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; word-wrap: break-word; }
+.ch-dot { display: block; width: 0.24em; height: 0.92em; border-radius: 0.12em; background: var(--ch-color, #fff); flex: none; }
+.ch-mark { display: block; }
+
+.btn { display: inline-flex; align-items: center; gap: 0.5em; background: var(--lift); font-weight: 600; white-space: nowrap; flex: none; }
+.btn-note { font-weight: 400; opacity: 0.75; margin-left: 0.4em; overflow: hidden; text-overflow: ellipsis; }
+.btn-main { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.btn-text { background: none; color: var(--quiet); }
+.btn-text.is-current { color: #fff; }
+/* Where you are is also a shape: a line under the season. */
+.pills .is-current::after { content: ""; position: absolute; left: 1.2em; right: 1.2em; bottom: 0.2em; height: 0.16em; border-radius: 1em; background: currentColor; }
+
+.setting { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.setting-name { flex: 1; min-width: 0; }
+.setting-value { flex: none; max-width: 48%; margin-left: 1.5em; text-align: right; color: var(--quiet); font-weight: 400; }
+.me-top { display: flex; align-items: center; }
+.me-face { display: block; border-radius: 50%; flex: none; }
+.me h1 { font-weight: 600; }
+
+/* Profile picture editor: large moving face above, animals in a grid, background colours in one row below. */
+.face-pick { display: flex; flex-direction: column; align-items: center; }
+.face-big { display: flex; justify-content: center; flex: none; }
+.face-grid { display: grid; width: 100%; }
+.face-tile { display: block; border-radius: 50%; }
+.face-tile .avatar { width: 100%; height: 100%; }
+.face-tile.is-current:not(.is-focus) .avatar { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55); }
+.face-colours { display: flex; align-items: center; justify-content: center; }
+.face-swatch { display: grid; place-items: center; border-radius: 50%; flex: none; color: #000; }
+.face-swatch .icon { stroke-width: 2.6; }
+
+/* From large and bright to small and quiet. */
+.length { font-weight: 600; color: #fff; display: flex; align-items: center; gap: 0.6em; white-space: nowrap; }
+/* The star is as tall as the numbers beside it. */
+.rating { display: flex; align-items: center; flex: none; }
+.rating svg { display: block; width: 0.8em; height: 0.76em; margin-right: 0.3em; fill: currentColor; } /* not a gap: the number is bare text, old TVs would stick it to the star */
+.quiet { color: var(--quiet); }
+.synopsis { color: #e0e0e0; text-wrap: pretty; }
+.lines-2, .lines-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.lines-2 { -webkit-line-clamp: 2; }
+.lines-3 { -webkit-line-clamp: 3; }
+
+.logo-box { display: flex; align-items: flex-end; }
+.logo-box .logo { max-height: 100%; }
+.stage-dots { display: flex; }
+.stage-dots i, .stage-dots button { border-radius: 50%; background: rgb(255 255 255 / 0.35); }
+.stage-dots .is-on { background: #fff; }
+/* No sentence: the logo takes its place, so the button stays put. */
+.stage-text.has-no-line .stage-line { height: 0; margin: 0; }
+
+.opening { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.opening-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.42; }
+.opening-shade { position: absolute; inset: 0; background: linear-gradient(0deg, #000 14%, rgb(0 0 0 / 0.6) 42%, transparent 75%); }
+.person { display: inline-flex; align-items: center; font-weight: 600; white-space: nowrap; }
+/* A big household: a photo in the middle of the screen. The margins above and below fill what is left, or nothing when it has to scroll. */
+.opening.is-photo .opening-people { display: flex; flex-direction: column; align-items: center; left: 0; right: 0; top: 0; bottom: 0; }
+.is-photo .people { margin-bottom: auto; }
+.is-photo .person { flex-direction: column; }
+.person-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.is-photo .opening-shade { background: rgb(0 0 0 / 0.66); }
+
+/* clip: the round end of the time line sticks out, and nothing may scroll the film aside to show it. */
+.player { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; overflow: clip; background: #000; display: flex; flex-direction: column; justify-content: space-between; }
+.player-picture { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.player-picture img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.player-picture video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.player-picture .player-still { position: absolute; left: 0; right: 0; top: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity var(--t-fade) var(--ease); }
+.player.is-opening .player-still { opacity: 0.35; }
+.player.is-opening .player-words { display: none; }
+.player-picture::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; pointer-events: none; background: linear-gradient(180deg, rgb(0 0 0 / 0.72), transparent 24%, transparent 56%, rgb(0 0 0 / 0.88) 88%); transition: opacity var(--t-leave) var(--ease); }
+.player-top, .player-bottom { position: relative; transition: opacity var(--t-leave) var(--ease); }
+.player.is-quiet .player-top, .player.is-quiet .player-bottom, .player.is-quiet .player-picture::after { opacity: 0; pointer-events: none; }
+.player-title { flex: 1; min-width: 0; }
+.player-title h1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player-title p { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.player-top { display: flex; align-items: flex-start; }
+.player-top h1 { font-weight: 600; }
+.player-top p { color: var(--soft); }
+.player-top-right { display: flex; flex-direction: column; align-items: flex-end; flex: none; text-align: right; }
+.player-ends { color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; flex: none; }
+/* Low in the picture. While the controls are there the words stand above them (--words-up in each view). */
+.player-words { position: absolute; left: 6%; right: 6%; text-align: center; font-weight: 600; line-height: 1.3; white-space: pre-line; text-shadow: 0 0 6px #000, 0 2px 4px #000; pointer-events: none; transform: translateY(var(--words-up)); transition: transform var(--t-fade) var(--ease); }
+.player.is-quiet .player-words, .has-panel .player-words { transform: none; }
+.player-error { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 6; background: rgba(0, 0, 0, 0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+.player-error p { font-weight: 600; max-width: 30em; }
+.player-error-buttons { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+.player-error-buttons .btn { margin: 0 8px; }
+/* Native shell playback (Tizen AVPlay / Android ExoPlayer): the film lies behind the page. */
+html.has-video, body.has-video, html.has-video #screen, html.has-video .tv, html.has-video .desk, html.has-video .phone, html.has-video .player { background: transparent; }
+.player-line { position: relative; display: flex; align-items: center; font-variant-numeric: tabular-nums; }
+/* The parts of an episode lie beside each other with a gap of 4px, as in js/player.js. */
+.player-track { position: relative; flex: 1; }
+.player-piece { position: absolute; top: 0; bottom: 0; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / 0.32); }
+.player-piece i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+.player-knob { position: absolute; left: 0; top: 50%; width: 100%; height: 0; pointer-events: none; }
+.player-knob::before { content: ""; position: absolute; border-radius: 50%; background: #fff; }
+.player-part { position: absolute; left: 0; bottom: 100%; font-weight: 600; }
+.player-offer { display: flex; align-items: center; justify-content: flex-end; font-weight: 600; text-shadow: 0 1px 8px #000; }
+.player-offer .btn { text-shadow: none; background: rgb(52 52 52 / 0.94); }
+.player-range { position: absolute; left: 0; width: 100%; top: 50%; height: 44px; transform: translateY(-50%); opacity: 0; cursor: pointer; margin: 0; }
+.player-bar, .player-left, .player-right { display: flex; align-items: center; flex: none; }
+.player-say { flex: 1; min-width: 0; padding: 0 1em; text-align: center; font-weight: 600; }
+.player-bar .btn-text { color: #fff; }
+.player-bar .round { background: none; }
+.player-bar .round[disabled] { opacity: 0.3; cursor: default; }
+.has-next .player-bottom, .has-next .player-words, .has-next .player-offer, .has-panel .player-offer, .has-panel .player-say, .has-error .player-offer, .is-opening .player-offer, .has-scene .player-offer, .has-scene .player-words, .has-scene .player-part, .has-scene .player-middle { visibility: hidden; pointer-events: none; }
+
+.notice { position: absolute; left: 50%; transform: translateX(-50%); z-index: 8; background: #2c2c2c; font-weight: 600; text-align: center; }
+.btn-download.is-busy { opacity: 0.72; cursor: progress; animation: calm-pulse 1.4s var(--ease) infinite alternate; }
+[data-motion="light"] .btn-download.is-busy { animation: none; }
+
+/* The next episode, at the end of this one. */
+.next { position: absolute; display: flex; align-items: center; background: #1c1c1c; z-index: 4; }
+.next .face { flex: none; }
+.next-text { min-width: 0; }
+.next-line { font-weight: 600; }
+.next-name { color: var(--soft); white-space: pre-wrap; }
+.next-buttons { display: flex; flex-wrap: wrap; }
+.next .bar i { transition: transform 1s linear; }
+
+/* A question or a list of choices over the page. */
+.ask { position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: 9; display: flex; align-items: center; justify-content: center; background: rgb(0 0 0 / 0.86); }
+.ask h1 { font-weight: 600; }
+.ask-note { color: var(--quiet); }
+/* A language that is being dragged lies on top of the others. */
+.ask .is-dragged { z-index: 2; background: #3a3a3a; }
+.ask .btn { color: var(--soft); }
+.ask .is-current { color: #fff; }
+.is-row .ask-box { text-align: center; }
+.is-row .ask-buttons { display: flex; flex-wrap: wrap; justify-content: center; }
+.is-list .ask-buttons, .is-menu .ask-buttons { position: relative; overflow: hidden auto; scrollbar-width: none; }
+.is-list .btn, .is-menu .btn { display: flex; width: 100%; white-space: normal; line-height: 1.2; }
+.is-list .btn .icon { order: 1; margin-left: auto; }
+
+/* The code of the household. */
+.connect h1 { font-weight: 600; }
+.connect-box { display: flex; align-items: center; justify-content: center; }
+.connect-input.is-busy { opacity: 0.65; animation: calm-pulse 1.4s var(--ease) infinite alternate; }
+[data-motion="light"] .connect-input.is-busy { animation: none; }
+.player-note { color: var(--quiet); }
+.round { display: grid; place-items: center; border-radius: 50%; background: var(--lift); flex: none; }
+
+/* Live TV player: no time line or menus; a failing channel says so in one line. */
+.player.is-live .player-picture::after { content: none; }
+.player.is-live .player-top { justify-content: space-between; }
+.player.is-live .player-note { margin-left: auto; }
+.live-error { position: relative; align-self: center; text-align: center; font-weight: 600; color: var(--soft); }
+.player-note { transition: opacity var(--t-leave) var(--ease); }
+
+.about-logo { height: auto; }
+.about-made { white-space: pre-line; } /* the address on a line of its own, so it never breaks at its dash */
+.about-more { color: var(--quiet); }
+.about-buttons { display: flex; flex-wrap: wrap; }
+
+/* Calm empty cards while a new profile's page is not ready yet. Opacity only; still in light and none motion. */
+.card-empty { pointer-events: none; }
+.card-empty .face { background: #161616; animation: calm-pulse 2.2s var(--ease) infinite alternate; }
+.row-head-empty { width: 14em; height: 1em; border-radius: 6px; background: #161616; animation: calm-pulse 2.2s var(--ease) infinite alternate; }
+.hero-empty { width: 100%; aspect-ratio: 1 / 1; background: #121212; animation: calm-pulse 2.2s var(--ease) infinite alternate; }
+[data-motion="light"] .card-empty .face, [data-motion="light"] .row-head-empty, [data-motion="light"] .hero-empty { animation: none; }
+@keyframes calm-pulse { from { opacity: 0.45; } to { opacity: 0.9; } }
+
+/* One quiet line when the service is away. Never blocks navigation or covers focus. */
+.away-bar { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 11; padding: 8px 18px; border-radius: 999px; background: #1c1c1c; color: var(--soft); font-weight: 600; white-space: nowrap; pointer-events: none; }
+
+[data-motion="none"] *, [data-motion="none"] *::before, [data-motion="none"] *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

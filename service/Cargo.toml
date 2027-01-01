@@ -1,0 +1,95 @@
+[workspace]
+members = [".", "crates/subtitle-timing", "crates/recommender", "crates/key-pictures"]
+resolver = "3"
+
+[package]
+name = "couch"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+publish = false
+license = "MIT"
+description = "Reads an AIOStreams server and hands finished pages to a TV, desktop and phone front end."
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "query", "tokio"] } # HTTP server: parsing, routing, keep-alive for many screens
+flate2 = "1.1.11" # IMDb's ratings file is gzip
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png"] } # decode, resize and encode artwork
+jiff = { version = "1.1.1", default-features = false, features = ["std"] } # dates: what has aired, when something was watched
+key-pictures = { path = "crates/key-pictures" } # key-picture index and single-picture wrapper for seek previews
+recommender = { path = "crates/recommender" } # pure v1 home and watchlist recommender
+ring = "0.17.14" # hashes of household codes and device tokens, random numbers; already here for TLS
+rusqlite = { version = "0.44.0", features = ["bundled"] } # the cache and the kept data
+serde = { version = "1.0.230", features = ["derive"] } # named fields only, so stream links in replies are never kept
+serde_json = "1.0.157" # AIOStreams, TMDB and our own pages are JSON
+subtitle-timing = { path = "crates/subtitle-timing" } # align outside subtitles to the video file's embedded subtitle index
+thiserror = "2.0.21" # error types without text from upstream
+tokio = { version = "1.55.0", default-features = false, features = ["net", "rt-multi-thread", "signal", "time"] } # what axum runs on
+ureq = { version = "3.6.0", default-features = false, features = ["gzip", "rustls"] } # blocking HTTPS client with timeouts and size limits
+
+[dev-dependencies]
+tempfile = "3.27.0" # a real store file per test
+
+[lints]
+workspace = true
+
+[workspace.lints.cargo]
+unused_dependencies = "warn"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+unknown_lints = "deny"
+non_ascii_idents = "warn"
+unreachable_pub = "warn"
+elided_lifetimes_in_paths = "warn"
+let_underscore_drop = "deny"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+await_holding_lock = "deny"
+await_holding_refcell_ref = "deny"
+must_use_candidate = "allow"
+similar_names = "allow"
+too_many_arguments = "allow"
+too_many_lines = "allow"
+struct_excessive_bools = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+map_unwrap_or = "allow"
+implicit_hasher = "allow"
+if_not_else = "allow"
+used_underscore_binding = "allow"
+assert_is_empty = "allow"
+needless_pass_by_value = "allow"
+return_self_not_must_use = "allow"
+cast_precision_loss = "allow"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+unreachable = "deny"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+exit = "deny"
+mem_forget = "deny"
+let_underscore_must_use = "deny"
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+min_ident_chars = "warn"
+clone_on_ref_ptr = "warn"
+redundant_clone = "warn"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+overflow-checks = true
+debug = false
+strip = "symbols"

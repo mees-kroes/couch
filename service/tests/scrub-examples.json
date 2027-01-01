@@ -1,0 +1,302 @@
+[
+  {
+    "in": "DOMException: Failed to load because no supported source was found.",
+    "out": "DOMException: Failed to load because no supported source was found.",
+    "is_stack": false
+  },
+  {
+    "in": "MEDIA_ERR_DECODE (code: 3): PIPELINE_ERROR_DECODE: Failed to send audio packet for decoding.",
+    "out": "MEDIA_ERR_DECODE (code: 3): PIPELINE_ERROR_DECODE: Failed to send audio packet for decoding.",
+    "is_stack": false
+  },
+  {
+    "in": "NotSupportedError: Failed to execute 'addSourceBuffer' on 'MediaSource': The type provided ('video/mp4; codecs=\"avc1.640028, mp4a.40.2\"') is unsupported.",
+    "out": "NotSupportedError: Failed to execute 'addSourceBuffer' on 'MediaSource': The type provided ('video/mp4; codecs=\"avc1.640028, mp4a.40.2\"') is unsupported.",
+    "is_stack": false
+  },
+  {
+    "in": "Uncaught TypeError: Cannot read properties of null (reading 'currentTime')",
+    "out": "Uncaught TypeError: Cannot read properties of null (reading 'currentTime')",
+    "is_stack": false
+  },
+  {
+    "in": "Media resource blob:null could not be decoded, error: Error Code: NS_ERROR_DOM_MEDIA_METADATA_ERR (0x806e0006)",
+    "out": "Media resource blob:null could not be decoded, error: Error Code: NS_ERROR_DOM_MEDIA_METADATA_ERR (0x806e0006)",
+    "is_stack": false
+  },
+  {
+    "in": "PLAYER_ERROR_CONNECTION_FAILED: network disconnected during buffering",
+    "out": "PLAYER_ERROR_CONNECTION_FAILED: network disconnected during buffering",
+    "is_stack": false
+  },
+  {
+    "in": "Uncaught (in promise) DOMException: The play() request was interrupted by a call to pause() on <video>.",
+    "out": "Uncaught (in promise) DOMException: The play() request was interrupted by a call to pause() on <video>.",
+    "is_stack": false
+  },
+  {
+    "in": "TypeError: Failed to fetch (User-Agent: Mozilla/5.0 Chrome/140.0.0.0 Safari/537.36)",
+    "out": "TypeError: Failed to fetch (User-Agent: Mozilla/5.0 Chrome/140.0.0.0 Safari/537.36)",
+    "is_stack": false
+  },
+  {
+    "in": "WebCodec HARDWARE video decoder BUFFERED 0 frames before METADATA timeout",
+    "out": "WebCodec HARDWARE video decoder BUFFERED 0 frames before METADATA timeout",
+    "is_stack": false
+  },
+  {
+    "in": "SyntaxError: Failed to parse WebVTT ::cue selector in hls-controller.ts:142",
+    "out": "SyntaxError: Failed to parse WebVTT ::cue selector in hls-controller.ts:142",
+    "is_stack": false
+  },
+  {
+    "in": "SyntaxError: expected expression, got '<eof>'",
+    "out": "SyntaxError: expected expression, got '<eof>'",
+    "is_stack": false
+  },
+  {
+    "in": "QuotaExceededError: MediaSource BUFFERED range EXCEEDED limit on KEYFRAME boundary",
+    "out": "QuotaExceededError: MediaSource BUFFERED range EXCEEDED limit on KEYFRAME boundary",
+    "is_stack": false
+  },
+  {
+    "in": "MediaError: decoder aborted (code=0x806e0006)",
+    "out": "MediaError: decoder aborted (code=0x806e0006)",
+    "is_stack": false
+  },
+  {
+    "in": "net::ERR_HTTP2_PROTOCOL_ERROR (code=-337) in cc::LayerTreeHostImpl",
+    "out": "net::ERR_HTTP2_PROTOCOL_ERROR (code=-337) in cc::LayerTreeHostImpl",
+    "is_stack": false
+  },
+  {
+    "in": "WebGL: WEBGL_compressed_texture_s3tc_srgb extension rejected for rgba8888 target",
+    "out": "WebGL: WEBGL_compressed_texture_s3tc_srgb extension rejected for rgba8888 target",
+    "is_stack": false
+  },
+  {
+    "in": "ExoPlaybackException: MediaCodecVideoRenderer error, format=Format(1, null, video/hevc, mpeg4aac, -1, en)",
+    "out": "ExoPlaybackException: MediaCodecVideoRenderer error, format=Format(1, null, video/hevc, mpeg4aac, -1, en)",
+    "is_stack": false
+  },
+  {
+    "in": "HttpDataSource$InvalidResponseCodeException: Response code: 504 (Media3/1.4.2.0)",
+    "out": "HttpDataSource$InvalidResponseCodeException: Response code: 504 (Media3/1.4.2.0)",
+    "is_stack": false
+  },
+  {
+    "in": "java.lang.IllegalStateException at androidx.media3.exoplayer.audio.DefaultAudioSink.<init>(DefaultAudioSink.java:412)",
+    "out": "java.lang.IllegalStateException at androidx.media3.exoplayer.audio.DefaultAudioSink.<init>(DefaultAudioSink.java:412)",
+    "is_stack": false
+  },
+  {
+    "in": "ParserException: Malformed MPEG-DASH manifest FRAGMENT (code=-1004, ERROR_CODE_IO_BAD_HTTP_STATUS)",
+    "out": "ParserException: Malformed MPEG-DASH manifest FRAGMENT (code=-1004, ERROR_CODE_IO_BAD_HTTP_STATUS)",
+    "is_stack": false
+  },
+  {
+    "in": "InvalidStateError: AVPlay.prepareAsync failed in state PREPARED (Tizen/4.0.0.0)",
+    "out": "InvalidStateError: AVPlay.prepareAsync failed in state PREPARED (Tizen/4.0.0.0)",
+    "is_stack": false
+  },
+  {
+    "in": "PLAYER_ERROR_NOT_SUPPORTED_FORMAT (code: 10004) from RENDERER",
+    "out": "PLAYER_ERROR_NOT_SUPPORTED_FORMAT (code: 10004) from RENDERER",
+    "is_stack": false
+  },
+  {
+    "in": "Show \u001b[31m\u001b]2;spoof\u0007\u009b31m\u2028line\u2029\u202ertl\u2066iso\u2069\u200e\u200f\u061c\u200b\u200c\u200d\u00ad\u034f\u2060\ufeffok\r\nnext\tend",
+    "out": "Show [31m]2;spoof31m line rtlisook next end",
+    "is_stack": false
+  },
+  {
+    "in": "TypeError: x\r\n\tat play (https://couch.example.org/t56/app.js:42:10)\u2028  at \u001b[31m https://cdn.example/stream.mkv\u202e",
+    "out": "TypeError: x\n\tat play (app.js:42:10)\n  at [31m [url]",
+    "is_stack": true
+  },
+  {
+    "in": "See [click](https://evil.example/sig) and [cdn](//cdn.example/x) and [local](/api/search?q=film)",
+    "out": "See [url] and [url] and [url]",
+    "is_stack": false
+  },
+  {
+    "in": "Links [mail](mailto:me@example.org) [js](javascript:void) [data](data:text/html,hi) [host](evil.example/path)",
+    "out": "Links [url] [url] [url] [url]",
+    "is_stack": false
+  },
+  {
+    "in": "HTML <a href=\"https://evil.example/sig\">click</a> <script>x</script> <!DOCTYPE html> <?xml version=\"1.0\"?>",
+    "out": "HTML [markup]click</a> [markup]x</script> [markup] [markup]",
+    "is_stack": false
+  },
+  {
+    "in": "Autolinks <https://evil.example/a> <rtsp://192.168.1.50/live> <mailto:family@example.org>",
+    "out": "Autolinks [url] [url] [url]",
+    "is_stack": false
+  },
+  {
+    "in": "Safe tags <video> <audio> <source> <init> <clinit> <eof> <anonymous> <id> stay",
+    "out": "Safe tags <video> <audio> <source> <init> <clinit> <eof> <anonymous> <id> stay",
+    "is_stack": false
+  },
+  {
+    "in": "Streams http://192.168.1.10:8080/a stream=https://cdn.example/sig ws://10.0.0.5:8080/ws wss://stream.example/live?tok=1",
+    "out": "Streams [url] stream=[url] [url] [url]",
+    "is_stack": false
+  },
+  {
+    "in": "More rtsp://192.168.1.50/ch1 file:///home/user/Movie.mkv src=//cdn.example/stream.m3u8 (//cdn.example/x)",
+    "out": "More [url] [url] src=[url] ([url])",
+    "is_stack": false
+  },
+  {
+    "in": "// comment about decoder status",
+    "out": "// comment about decoder status",
+    "is_stack": false
+  },
+  {
+    "in": "Art src=/img/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef01234567/card/a.jpg failed /img/deadbeef/poster.jpg.",
+    "out": "Art src=/img/[key] failed /img/[key].",
+    "is_stack": false
+  },
+  {
+    "in": "GET /api/search?q=secret+film&profile=home and /api/title/movie-603?profile=nora.",
+    "out": "GET /api/search?[redacted] and /api/title/movie-603?[redacted].",
+    "is_stack": false
+  },
+  {
+    "in": "Header Authorization: Bearer secretTok1234567890 and Bearer 0123456789abcdef0123456789abcdef",
+    "out": "Header Authorization: Bearer [redacted] and Bearer [redacted]",
+    "is_stack": false
+  },
+  {
+    "in": "apikey=abc123 api_key=def456 token=\"tok-789\" password='my-pw' passwd=p1 pw=p2 secret=s1",
+    "out": "apikey=[redacted] api_key=[redacted] token=\"[redacted]\" password='[redacted]' passwd=[redacted] pw=[redacted] secret=[redacted]",
+    "is_stack": false
+  },
+  {
+    "in": "{\"password\": \"hunter2\", \"auth\": \"a1\", \"authorization\": \"Basic dXNlcjpwYXNz\"} search q=secret+movie&page=2",
+    "out": "{\"password\": \"[redacted]\", \"auth\": \"[redacted]\", \"authorization\": \"[redacted]\"} search q=[redacted]&page=2",
+    "is_stack": false
+  },
+  {
+    "in": "{\"code\":\"K7RM4WQ9\"} code=K7RM 4WQ9 code: KWRMNPQT code=1234567",
+    "out": "{\"code\":\"[redacted]\"} code=[redacted] code: [redacted] code=[redacted]",
+    "is_stack": false
+  },
+  {
+    "in": "Harmless code=4 code=502 code=-337 code=-1004 code: 10004 code=123456 code=0x806e0006 code=MEDIA_ERR_DECODE code=manifestLoadError",
+    "out": "Harmless code=4 code=502 code=-337 code=-1004 code: 10004 code=123456 code=0x806e0006 code=MEDIA_ERR_DECODE code=manifestLoadError",
+    "is_stack": false
+  },
+  {
+    "in": "Codes K7RM4WQ9 and K7RM 4WQ9 and k7rm4wq9 and k7rm-4wq9 and k7rm 4wq9",
+    "out": "Codes [code] and [code] and [code] and [code] and [code]",
+    "is_stack": false
+  },
+  {
+    "in": "Digitless KWRMNPQT and KWRM-NPQT and KWRM NPQT and user K7RM 4WQ9",
+    "out": "Digitless [code] and [code] and [code] and user [code]",
+    "is_stack": false
+  },
+  {
+    "in": "Tokens eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c and 0123456789abcdef0123456789abcdef",
+    "out": "Tokens [token] and [token]",
+    "is_stack": false
+  },
+  {
+    "in": "Opaque AbCdEfGh12345678IjKlMnOpQrStUvWxYz and AbCdEfGh12345678+jKlMnOpQrStUvWx== keep SCREAMING_SNAKE_ERROR_CODE_NUMBER_2",
+    "out": "Opaque [token] and [token] keep SCREAMING_SNAKE_ERROR_CODE_NUMBER_2",
+    "is_stack": false
+  },
+  {
+    "in": "IPv4 from 198.51.100.7 and 198.51.100.7:8080 and err@10.0.0.4. and example.com/198.51.100.7",
+    "out": "IPv4 from [ip] and [ip] and err@[ip]. and example.com/[ip]",
+    "is_stack": false
+  },
+  {
+    "in": "IPv6 from 2001:db8::1. and [::1]:8080 and ip=fe80::1%eth0 and ::ffff:192.0.2.1 and [2001:db8::1]:443 and ::1",
+    "out": "IPv6 from [ip]. and [ip] and ip=[ip] and [ip] and [ip] and [ip]",
+    "is_stack": false
+  },
+  {
+    "in": "Film.2024.mkv. My Film (2024).mkv and Failed to play My Movie (2024).m2ts",
+    "out": "[file]. [file] and Failed to play [file]",
+    "is_stack": false
+  },
+  {
+    "in": "Error opening \"The Lantern Maker (2021).mkv\" and 'The. Lantern Maker (2021).m2ts'",
+    "out": "Error opening \"[file]\" and '[file]'",
+    "is_stack": false
+  },
+  {
+    "in": "File /mnt/media/Show.S01E02.1080p.mpd sub.vtt info.nfo disc.idx clip.flv clip.wmv clip.mpg clip.mpeg clip.ts",
+    "out": "File [file] [file] [file] [file] [file] [file] [file] [file] [file]",
+    "is_stack": false
+  },
+  {
+    "in": "Error: cue failed\n  at parseCue (hls-controller.ts:142:8)\n  at <anonymous>",
+    "out": "Error: cue failed\n  at parseCue (hls-controller.ts:142:8)\n  at <anonymous>",
+    "is_stack": true
+  },
+  {
+    "in": "Druk op bevestig voor toegang. Wil je opnieuw proberen?",
+    "out": "Druk op bevestig voor toegang. Wil je opnieuw proberen?",
+    "is_stack": false
+  },
+  {
+    "in": "Geen toegang. Verstuur de melding opnieuw om 12:30:45.",
+    "out": "Geen toegang. Verstuur de melding opnieuw om 12:30:45.",
+    "is_stack": false
+  },
+  {
+    "in": "Kann der Spieler nicht mitgehen? Verbindung bei 12:30:45 getrennt.",
+    "out": "Kann der Spieler nicht mitgehen? Verbindung bei 12:30:45 getrennt.",
+    "is_stack": false
+  },
+  {
+    "in": "Wiedergabe von S01E02 pausiert bei 42% (Puffer 100%).",
+    "out": "Wiedergabe von S01E02 pausiert bei 42% (Puffer 100%).",
+    "is_stack": false
+  },
+  {
+    "in": "Playback stalled at 12:30:45 after buffering 85% (position 00:42:15)",
+    "out": "Playback stalled at 12:30:45 after buffering 85% (position 00:42:15)",
+    "is_stack": false
+  },
+  {
+    "in": "Player engine CouchTV/1.4.2.0 ready with AudioSink/2.0.1.3",
+    "out": "Player engine CouchTV/1.4.2.0 ready with AudioSink/2.0.1.3",
+    "is_stack": false
+  },
+  {
+    "in": "Did S01E02 finish playing? Subtitle track 2 stayed at 50% offset.",
+    "out": "Did S01E02 finish playing? Subtitle track 2 stayed at 50% offset.",
+    "is_stack": false
+  },
+  {
+    "in": "CSS warning: unsupported pseudo-element ::before on subtitle cue",
+    "out": "CSS warning: unsupported pseudo-element ::before on subtitle cue",
+    "is_stack": false
+  },
+  {
+    "in": "Static <clinit> in <audio> <source> failed at <anonymous> (code=-12, 0x80070005)",
+    "out": "Static <clinit> in <audio> <source> failed at <anonymous> (code=-12, 0x80070005)",
+    "is_stack": false
+  },
+  {
+    "in": "Player state mismatch: expected playing, got paused (a < b && c > d)?",
+    "out": "Player state mismatch: expected playing, got paused (a < b && c > d)?",
+    "is_stack": false
+  },
+  {
+    "in": "[12:30:45] HTTP-HEAD request returned DATA SYNC ok (MPEG-DASH 99%)",
+    "out": "[12:30:45] HTTP-HEAD request returned DATA SYNC ok (MPEG-DASH 99%)",
+    "is_stack": false
+  },
+  {
+    "in": "Kan het menu niet openen? Kies bevestig of probeer later opnieuw.",
+    "out": "Kan het menu niet openen? Kies bevestig of probeer later opnieuw.",
+    "is_stack": false
+  }
+]

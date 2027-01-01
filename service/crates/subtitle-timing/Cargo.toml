@@ -1,0 +1,13 @@
+[package]
+name = "subtitle-timing"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+publish = false
+license = "MIT"
+description = "Align external subtitles to a video file using sparse byte-range reads of embedded subtitle tracks."
+
+[dependencies]
+
+[lints]
+workspace = true

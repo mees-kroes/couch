@@ -1,0 +1,151 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions: {}
+
+jobs:
+  # Nothing goes out before every check has passed.
+  checks:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  images:
+    name: Publish ${{ matrix.target }} image
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: service
+            image: couch
+          - target: web
+            image: couch-web
+          # Not `pictures`: that image has ffmpeg in it, and who wants it builds it at home.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compute image tags and release number
+        id: meta
+        env:
+          # Whoever owns this repository: in a fork, the images go to the one who forked.
+          IMAGE: ghcr.io/${{ github.repository_owner }}/${{ matrix.image }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          image="$(printf '%s' "$IMAGE" | tr '[:upper:]' '[:lower:]')"
+          release="$(date -u +%s)"
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+          {
+            echo "tags<<EOF"
+            echo "${image}:${TAG}"
+            if printf '%s\n' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+              ver="${TAG#v}"
+              minor="${ver%.*}"
+              echo "${image}:${ver}"
+              echo "${image}:${minor}"
+              echo "${image}:latest"
+            elif ! printf '%s\n' "$TAG" | grep -q '-'; then
+              echo "${image}:latest"
+            fi
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: ${{ matrix.target }}
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ github.ref_name }}
+          build-args: |
+            COUCH_RELEASE=${{ steps.meta.outputs.release }}
+          cache-from: type=gha,scope=release-${{ matrix.target }}
+          cache-to: type=gha,mode=max,scope=release-${{ matrix.target }}
+
+  android:
+    name: Build signed Android APK
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check signing secrets
+        id: sign
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "Android signing secrets are not set; skipping release APK."
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.sign.outputs.ready == 'true'
+
+      - name: Build signed release APK
+        if: steps.sign.outputs.ready == 'true'
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          COUCH_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          COUCH_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          COUCH_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          COUCH_APP_ID: ${{ vars.ANDROID_APP_ID }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          umask 077
+          # v1.2.3 becomes 10203. The app only takes a higher number for an update, so it has to follow from the tag.
+          number="${TAG#v}"
+          number="${number%%-*}"
+          if ! [[ "$number" =~ ^([0-9]+)\.([0-9]{1,2})\.([0-9]{1,2})$ ]]; then
+            echo "The Android app needs a tag such as v1.2.3, not $TAG." >&2
+            exit 1
+          fi
+          export COUCH_VERSION_CODE=$((10#${BASH_REMATCH[1]} * 10000 + 10#${BASH_REMATCH[2]} * 100 + 10#${BASH_REMATCH[3]}))
+          keystore="$RUNNER_TEMP/couch-release.jks"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keystore"
+          mkdir -p "$RUNNER_TEMP/gradle-cache" "$RUNNER_TEMP/release-assets"
+          COUCH_KEYSTORE="$keystore" \
+          COUCH_VERSION_NAME="${TAG#v}" \
+          COUCH_GRADLE_CACHE_VOL="$RUNNER_TEMP/gradle-cache" \
+          ./apps/android/build-apk.sh
+          apk_name="couch-${TAG#v}.apk"
+          cp apps/android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/release-assets/${apk_name}"
+          (cd "$RUNNER_TEMP/release-assets" && sha256sum "${apk_name}" > "${apk_name}.sha256")
+
+      - name: Upload APK to GitHub Release
+        if: steps.sign.outputs.ready == 'true'
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
+        with:
+          files: |
+            ${{ runner.temp }}/release-assets/*.apk
+            ${{ runner.temp }}/release-assets/*.sha256
+
+      - name: Remove temporary keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/couch-release.jks"
